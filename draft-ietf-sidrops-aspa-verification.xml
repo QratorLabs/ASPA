@@ -194,7 +194,7 @@
         Thus, if two ASes are exporting both customer and non-customer routes to each other, each AS registers its ASPA including the other AS in its SPAS.
       </t>
       <t>
-        The ASes on the boundary of an AS Confederation MUST register ASPAs using the Confederation's global AS number (ASN) as the CAS.
+        When registering an ASPA for an AS Confederation <xref target="RFC5065"/>, the Confederation's AS Confederation Identifier MUST be used as the CAS, with the SPAS representing the union of the external Provider ASes and non-transparent RS ASes across all of its Member-ASes.
       </t>
       <t>
         An ASPA object showing only AS 0 as a provider AS is referred to as an AS0 ASPA.
@@ -597,6 +597,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
       <?rfc include="reference.RFC.6480.xml"?>
       <?rfc include="reference.RFC.6811.xml"?>
       <?rfc include="reference.RFC.4271.xml"?>
+      <?rfc include="reference.RFC.5065.xml"?>
       <?rfc include="reference.RFC.6793.xml"?>
       <?rfc include="reference.RFC.7606.xml"?>
       <?rfc include="reference.RFC.7705.xml"?>
