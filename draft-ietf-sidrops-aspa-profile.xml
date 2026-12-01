@@ -221,7 +221,7 @@
             The IP Address Delegation Extension (<xref target="RFC3779" section="2"/>) <bcp14>MUST</bcp14> be absent in the EE certificate (contained within the ASPA).
           </t>
           <t>
-            The ASPA content fully conforms with all requirements specified in <xref target="content"/>.
+            The ASPA content fully conforms with all requirements specified above, in <xref target="content"/>.
           </t>
         </list>
       </t>
@@ -243,7 +243,7 @@
        <t>
          Multiple ASPA objects for the same <tt>CAS</tt> can be merged by combining all <tt>SPAS</tt> values into a union set of Provider ASes (<tt>U-SPAS</tt>).
          If the <tt>U-SPAS</tt> contains two or more values, and one of those values is AS 0, then AS 0 must be removed from the <tt>U-SPAS</tt>.
-         In other words, the <tt>U-SPAS</tt> for a given <tt>CAS</tt> contains AS 0 if and only if all ASPA objects for that <tt>CAS</tt> have a <tt>SPAS</tt> containing only AS 0.
+         Consequently, the <tt>U-SPAS</tt> for a given <tt>CAS</tt> contains AS 0 if and only if all ASPA objects for that <tt>CAS</tt> have a <tt>SPAS</tt> containing only AS 0.
        </t>
        <t>
          See <xref target="oneaspapercas"/> on avoiding multiple ASPAs for the same <tt>CAS</tt>.
@@ -462,8 +462,9 @@
         <contact fullname="Luigi Iannone"/>,
         <contact fullname="Loganaden Velvindron"/>,
         <contact fullname="Mohamed Boucadair"/>,
-        and
         <contact fullname="Jean-Michel Combes"/>,
+        and
+        <contact fullname="Rich Salz"/>,
         for review and several suggestions for improvements.
       </t>
     </section>
