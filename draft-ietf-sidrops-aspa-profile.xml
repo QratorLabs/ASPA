@@ -118,9 +118,9 @@
         The procedures for validating AS_PATHs in BGP UPDATE messages using ASPAs are described in <xref target="I-D.ietf-sidrops-aspa-verification"/>.
       </t>
       <t>
-        When a Customer AS makes use of multiple providers, <em>all</em> Provider ASes <bcp14>MUST</bcp14> to be listed in the ASPA object, including any non-transparent Internet Exchange Point (IXP) Route Server (RS) ASes.
-        Note that the common case for RS ASes at IXPs is to operate transparently (see <xref target="RFC7947" section="2.2.2.1"/>), and transparent IXP Route Servers <bcp14>SHOULD NOT</bcp14> be listed as <tt>PAS</tt> in ASPAs.
-        When the Customer AS does not use any providers for transit, the <tt>PAS</tt> value <bcp14>MUST</bcp14> be AS 0.
+        When a Customer AS makes use of multiple providers, <em>all</em> Provider ASes are to be listed in the ASPA object, including any non-transparent Internet Exchange Point (IXP) Route Server (RS) ASes.
+        Note that the common case for RS ASes at IXPs is to operate transparently (see <xref target="RFC7947" section="2.2.2.1"/>), and transparent IXP Route Servers do not need to be listed as <tt>PAS</tt> in ASPAs.
+        When the Customer AS does not use any providers for transit, a <tt>PAS</tt> value of AS 0 is used.
       </t>
       <t>
         This CMS-protected <xref target="RFC5652"/> content-type definition conforms to the <xref target="RFC6488"/> template for RPKI signed objects.
