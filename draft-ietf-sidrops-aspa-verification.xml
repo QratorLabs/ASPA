@@ -381,7 +381,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
               If the AS_PATH is empty, then the procedure halts with the outcome "Invalid".
             </t>
             <t>
-              If the route was not received on a session where the receiving eBGP router acts as an RS-client of a transparent RS, and the most recently added AS in the AS_PATH does not match the neighbor AS, then the procedure halts with the outcome "Invalid".
+              If the route was not received on an eBGP session where the receiving  router acts as an RS-client of a transparent RS, and the most recently added AS in the AS_PATH does not match the neighbor AS, then the procedure halts with the outcome "Invalid".
             </t>
             <t>
               If the AS_PATH has an AS_SET, then the procedure halts with the outcome "Invalid".
