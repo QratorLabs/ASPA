@@ -481,7 +481,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
         <t>
           If a Complex peering relation cannot be segregated (i.e., when a Complex BGP relationship occurs within one single BGP session), an operator may want to achieve an equivalent outcome by applying an appropriate algorithm (<xref target="Upflow"/> or <xref target="Downflow"/>) on a per-prefix basis corresponding to the peering relation for the prefix.
           If this option is not feasible, then an operator MAY apply the algorithm for downstream paths (<xref target="Downflow"/>) to avoid false positive outcomes.
-          However, because the downstream procedure also allows routes that the neighbor learned from its own providers or lateral peers, a route leak by the neighbor on a prefix for which it acts as a Customer or Peer can go undetected.
+          However, because the downstream procedure also allows routes that the neighbor learned from its own providers or lateral peers, a route leak by the neighbor on a prefix for which it acts as a Customer or Peer might not be detected.
         </t>
       </section>
 
