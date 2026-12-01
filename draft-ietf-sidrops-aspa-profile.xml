@@ -212,7 +212,7 @@
         To validate an ASPA, a Relying Party <bcp14>MUST</bcp14> perform all the validation checks specified in <xref target="RFC6488"/> as well as the following additional ASPA-specific validation steps:
         <list style="symbols">
           <t>
-            The Autonomous System Identifier Delegation Extension (<xref target="RFC3779" section="3"/>) <bcp14>MUST</bcp14> be present in the end-entity (EE) certificate (contained within the ASPA), and the <tt>customerASID</tt>in the ASPA <tt>eContent</tt> <bcp14>MUST</bcp14> match the <tt>ASId</tt> specified by the EE certificate's Autonomous System Identifier Delegation Extension.
+            The Autonomous System Identifier Delegation Extension (<xref target="RFC3779" section="3"/>) <bcp14>MUST</bcp14> be present in the end-entity (EE) certificate (contained within the ASPA), and the <tt>customerASID</tt> in the ASPA <tt>eContent</tt> <bcp14>MUST</bcp14> match the <tt>ASId</tt> specified by the EE certificate's Autonomous System Identifier Delegation Extension.
           </t>
           <t>
             The Autonomous System Identifier Delegation Extension <bcp14>MUST</bcp14> contain exactly one "id" element (<xref target="RFC3779" section="3.2.3.6"/>) and <bcp14>MUST NOT</bcp14> contain any "inherit" elements (<xref target="RFC3779" section="3.2.3.3"/>) or "range" elements (<xref target="RFC3779" section="3.2.3.7"/>).
