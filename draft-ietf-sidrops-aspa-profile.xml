@@ -496,8 +496,6 @@
       <?rfc include="reference.RFC.6488.xml"?>
       <?rfc include="reference.RFC.8174.xml"?>
 
-      <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-sidrops-aspa-verification.xml"/>
-
       <reference anchor="X.680">
         <front>
           <title>Information technology - Abstract Syntax Notation One (ASN.1): Specification of basic notation</title>
@@ -525,7 +523,7 @@
     </references>
 
     <references title="Informative References">
-
+      <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-sidrops-aspa-verification.xml"/>
       <xi:include href="https://bib.ietf.org/public/rfc/bibxml3/reference.I-D.ietf-sidrops-publication-server-bcp.xml"/>
 
       <?rfc include="reference.RFC.4271.xml"?>
