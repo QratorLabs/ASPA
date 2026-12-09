@@ -227,7 +227,7 @@
       </t>
     </section>
 
-    <section anchor="implementation" title="Operational Considerations">
+    <section anchor="implementation" title="Implementation Considerations">
       <section anchor="oneaspapercas">
         <name>One ASPA Object per Customer AS</name>
         <t>
