@@ -209,7 +209,7 @@
     <section title="ASPA Object Validation" anchor="validation">
       <t>
         Before a Relying Party can use an ASPA object to validate a routing announcement, a Relying Party <bcp14>MUST</bcp14> first validate the ASPA object itself.
-        To validate an ASPA object, a Relying Party <bcp14>MUST</bcp14> perform all the validation checks specified in <xref target="RFC6488"/> as well as the following additional ASPA-specific validation steps:
+        To validate an ASPA object, a Relying Party <bcp14>MUST</bcp14> perform all the validation checks specified in <xref target="RFC6488" section="3"/> as well as the following additional ASPA-specific validation steps:
         <list style="symbols">
           <t>
             The Autonomous System Identifier Delegation Extension (<xref target="RFC3779" section="3"/>) <bcp14>MUST</bcp14> be present in the end-entity (EE) certificate (contained within the ASPA object).
