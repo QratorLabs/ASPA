@@ -821,7 +821,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
           <t>
             <strong>Property 1 (Route Leak Detection):</strong> Let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation) and no assumption is made about the ASPA deployment status of other ASes.
             Consider a route propagated from AS A to Customer or Peer.
-            The route is subsequently leaked by an offending AS in the AS path before being received at AS B from Customer, Peer, RS or RS-client.
+            The route is subsequently leaked by an offending AS in the AS path before being received at AS B from Customer, Peer, RS, or RS-client.
             The ASPA-based path validation at AS B always detects such a route leak, though it may not be able to identify the AS that caused the leak.
           </t>
           <t>
