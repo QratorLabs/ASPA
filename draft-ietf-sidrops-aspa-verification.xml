@@ -464,7 +464,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="Application of Validation Procedures" anchor="impl-verif">
         <t>
-          When ASPA-based AS_PATH validation is deployed, the validation procedures specified in this document MUST be applied to BGP routes belonging to the following {AFI, SAFI} combinations: {AFI 1 (IPv4), SAFI 1} and {AFI 2(IPv6), SAFI 1} <xref target="IANA-AF"/> <xref target="IANA-SAF"/>.
+          When ASPA-based AS_PATH validation is deployed, the validation procedures specified in this document MUST be applied to BGP routes belonging to the following {AFI, SAFI} combinations: {AFI 1 (IPv4), SAFI 1} and {AFI 2 (IPv6), SAFI 1} <xref target="IANA-AF"/> <xref target="IANA-SAF"/>.
           The procedures MUST NOT be applied to other address families by default.
         </t>
         <t>
