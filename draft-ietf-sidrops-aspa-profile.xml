@@ -83,7 +83,7 @@
     <abstract>
       <t>
         This document defines a Cryptographic Message Syntax (CMS) protected content type for Autonomous System Provider Authorization (ASPA) objects for use with the Resource Public Key Infrastructure (RPKI).
-        An ASPA is a digitally signed object through which the issuer (the holder of an Autonomous System identifier), can authorize one or more other Autonomous Systems (ASes) as its transit providers.
+        An ASPA is a digitally signed object through which the issuer (i.e., the holder of an Autonomous System identifier) can authorize one or more other Autonomous Systems (ASes) as its transit providers.
         When validated, an ASPA's eContent can be used for detection and mitigation of route leaks.
       </t>
     </abstract>
@@ -110,7 +110,7 @@
       </t>
       <t>
         This document specifies a digitally signed Autonomous System Provider Authorization (ASPA) object.
-        An ASPA object is a cryptographically verifiable attestation signed by the holder of an Autonomous System identifier, hereafter called the "Customer AS", or <tt>CAS</tt>.
+        An ASPA object is a cryptographically verifiable attestation signed by the holder of an Autonomous System identifier, hereafter called the "Customer AS" or <tt>CAS</tt>.
         An ASPA object contains a list of one or more Provider ASes each of which is authorized to be a provider network for the Customer AS.
       </t>
       <t>
@@ -140,7 +140,7 @@
         </list>
       </t>
       <t>
-        This document also provides implementation guidance in <xref target="implementation"/>.
+        This document also provides deployment guidance in <xref target="implementation"/>.
       </t>
     </section>
 
@@ -227,7 +227,7 @@
       </t>
     </section>
 
-    <section anchor="implementation" title="Implementation Considerations">
+    <section anchor="implementation" title="Operational Considerations">
       <section anchor="oneaspapercas">
         <name>One ASPA Object per Customer AS</name>
         <t>
@@ -270,10 +270,10 @@
       <section anchor="upperbound">
         <name>Upper Bound on the Number of Providers per CAS</name>
         <t>
-          While the ASN.1 profile specified in <xref target="content"/> does not imposes any limit on the number of Provider ASes that can be listed for a given <tt>CAS</tt>, consideration will need to be given to limitations existing in validators and elsewhere in the RPKI ecosystem.
+          While the ASN.1 profile specified in <xref target="content"/> does not impose any limit on the number of Provider ASes that can be listed for a given <tt>CAS</tt>, consideration need to be given to limitations existing in validators and elsewhere in the RPKI ecosystem.
           For example, the number of Provider ASes that can be listed in a single RPKI-To-Router protocol ASPA PDU following the Length field constraints in <xref target="I-D.ietf-sidrops-8210bis" section="5.1"/> is 16,380 providers.
-          In addition to limitations in the various protocols used within the ecosystem, locally defined restrictions could exist for the maximum file size of signed objects a Relying Party implementation is willing to accept as well as limits to the maximum filesize a publication engine is willing to accept.
-          Limiting the number of providers per CAS also is useful to reduce denial-of-service attack vectors aimed at exhausting RPs and BGP routers.
+          In addition to limitations in the various protocols used within the RPKI ecosystem, locally defined restrictions could exist for the maximum file size of signed objects that a Relying Party implementation is willing to accept as well as limits to the maximum filesize a publication engine is willing to accept.
+          Also, limiting the number of providers per CAS is useful to reduce denial-of-service (DoS) attack vectors aimed at exhausting RPs and BGP routers.
         </t>
         <t>
           For the above reasons, Relying Parties <bcp14>SHOULD</bcp14> support limiting the number of Provider ASes in the <tt>U-SPAS</tt> for a given <tt>CAS</tt>.
