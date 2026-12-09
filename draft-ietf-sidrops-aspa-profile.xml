@@ -245,7 +245,7 @@
        <name>Merging of ASPA objects for the same CAS</name>
        <t>
          Multiple ASPA objects for the same <tt>CAS</tt> can be merged by combining all <tt>SPAS</tt> values into a union set of Provider ASes (<tt>U-SPAS</tt>).
-         If the <tt>U-SPAS</tt> contains two or more values, and one of those values is AS 0, then AS 0 must be removed from the <tt>U-SPAS</tt>.
+         If the <tt>U-SPAS</tt> contains two or more values, and one of those values is AS 0, then AS 0 <bcp14>MUST</bcp14> be removed from the <tt>U-SPAS</tt>.
          Consequently, the <tt>U-SPAS</tt> for a given <tt>CAS</tt> contains AS 0 if and only if all ASPA objects for that <tt>CAS</tt> have a <tt>SPAS</tt> containing only AS 0.
        </t>
        <t>
