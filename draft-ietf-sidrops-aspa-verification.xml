@@ -11,7 +11,7 @@
 <?rfc subcompact="no" ?>
 
 <rfc category="std"
-     docName="draft-ietf-sidrops-aspa-verification-33"
+     docName="draft-ietf-sidrops-aspa-verification-34"
      submissionType="IETF"
      consensus="true"
      ipr="trust200902">
@@ -226,7 +226,8 @@
 
       <section title="Interaction with Other AS_PATH Checks" anchor="aspath-syntax">
         <t>
-          The following AS_PATH checks and error handling are complementary to the ASPA-based AS_PATH validation. If they are implemented, they MUST be applied prior to the ASPA-based AS_PATH validation.
+          The following AS_PATH checks and error handling are complementary to the ASPA-based AS_PATH validation.
+          If they are implemented, they MUST be applied prior to the ASPA-based AS_PATH validation.
         </t>
         <t>
           <list style="numbers">
@@ -298,9 +299,9 @@
 
         <t>
           A CAS is expected to register a single ASPA listing all its Provider ASes (see <xref target="rec1"/>).
-          If a CAS has a single cryptographically valid ASPA, then the Union SPAS (U-SPAS) (defined in <xref target="I-D.ietf-sidrops-aspa-profile"/>) for the CAS is equal to the SPAS of that ASPA.
-          In case a CAS has multiple cryptographically valid ASPAs, then the U-SPAS for the CAS is the union of ASes listed in all the SPAS corresponding to these ASPAs.
-          If a U-SPAS includes an AS 0 and one or more other AS numbers, then the AS 0 is removed from the U-SPAS (see <xref target="I-D.ietf-sidrops-aspa-profile" section="5.2"/>).  
+          If a CAS has exactly one cryptographically valid ASPA, the Union SPAS (U-SPAS) (defined in <xref target="I-D.ietf-sidrops-aspa-profile"/>) for that CAS is equal to the SPAS of that ASPA.
+          If a CAS has multiple cryptographically valid ASPAs, its U-SPAS is the union of the AS numbers listed in the SPAS of all those ASPAs.
+          If the resulting U-SPAS contains AS 0 and one or more other AS numbers, AS 0 is removed from the U-SPAS (see <xref target="I-D.ietf-sidrops-aspa-profile" section="5.2"/>).
         </t>
 
         <t>
@@ -463,7 +464,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="Application of Validation Procedures" anchor="impl-verif">
         <t>
-          When ASPA-based AS_PATH validation is deployed, the validation procedures described in this document MUST be applied to BGP routes with {AFI, SAFI} combinations {AFI 1 (IPv4), SAFI 1} and {AFI 2 (IPv6), SAFI 1} <xref target="IANA-AF"/> <xref target="IANA-SAF"/>.
+          When ASPA-based AS_PATH validation is deployed, the validation procedures specified in this document MUST be applied to BGP routes belonging to the following {AFI, SAFI} combinations: {AFI 1 (IPv4), SAFI 1} and {AFI 2 (IPv6), SAFI 1} <xref target="IANA-AF"/> <xref target="IANA-SAF"/>.
           The procedures MUST NOT be applied to other address families by default.
         </t>
         <t>
@@ -526,7 +527,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
         <t>
           A Provider may hijack prefixes of its direct or indirect customers by using a forged-origin/forged-path-segment AS_PATH.
           It may also manipulate the AS_PATH of routes that are sent to its customers.
-          Such attacks may not be detectable with ASPA.
+          ASPA provides limited detection for these attacks.
         </t>
         <t>
           While such attacks may happen in theory, it does not seem to be a realistic scenario.
@@ -765,7 +766,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
     <section anchor="Acknowledgments" title="Acknowledgments">
       <t>
-        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng, Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, and Loganaden Velvindron for comments, suggestions, and discussion on the path validation procedures or the text in the document.
+        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
         For the implementation and testing of the procedures in the document, the authors wish to thank Claudio Jeker and Theo Buehler <xref target="bgpd"/>; Kyehwan Lee and Oliver Borchert <xref target="BGP-SRx"/>; Katerina Kubecova and Maria Matejka <xref target="BIRD"/>; Tassilo Tanneberger, Carl Seifert, Moritz Schulz, and Matthias Braeuer <xref target="RTRlib"/>; and Csaba Mate <xref target="FreeRTR"/>.
       </t>
     </section>
@@ -819,8 +820,8 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
         <list style="">
           <t>
             <strong>Property 1 (Route Leak Detection):</strong> Let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation) and no assumption is made about the ASPA deployment status of other ASes.
-            Consider a route propagated from AS A to a customer or lateral peer.
-            The route is subsequently leaked by an offending AS in the AS path before being received at AS B on a customer or lateral peer interface.
+            Consider a route propagated from AS A to a Customer or Peer.
+            The route is subsequently leaked by an offending AS in the AS path before being received at AS B from a Customer, Peer, RS, or RS-client.
             The ASPA-based path validation at AS B always detects such a route leak, though it may not be able to identify the AS that caused the leak.
           </t>
           <t>
@@ -829,7 +830,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
           </t>
           <t>
             <strong>Property 2 (Detection of Forged-Origin Prefix Hijack):</strong> Again, let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation) and no assumption is made about the ASPA deployment status of other ASes.
-            Consider a route received at AS B on a customer or lateral peer interface that is a forged-origin prefix hijack involving AS A as the forged-origin.
+            Consider a route received at AS B from a Customer, Peer, RS, or RS-client that is a forged-origin prefix hijack involving AS A as the forged-origin.
             Assume that the offending AS X is not included in the ASPA of AS A.
             The ASPA-based path validation at AS B always detects such a forged-origin prefix hijack.
           </t>
@@ -839,7 +840,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
              Again, let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation).
              Assume that AS A's providers, AS P and AS Q, also register ASPA.
              No assumption is made about the ASPA deployment status of any other ASes in the Internet.
-             Consider a route received at AS B on a customer or lateral peer interface that is a prefix hijack with a forged-path-segment {AS P, AS A} or {AS Q, AS A}.
+             Consider a route received at AS B from Customer, Peer, RS, or RS-client that is a prefix hijack with a forged-path-segment {AS P, AS A} or {AS Q, AS A}.
              That is, the offending AS X attaches this path-segment at the beginning of its (AS X's) route announcement.
              Assume that AS X is not included in the ASPA of AS P or AS Q.
              The ASPA-based path validation at AS B always detects such a forged-path-segment prefix hijack.
