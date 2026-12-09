@@ -830,7 +830,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
           </t>
           <t>
             <strong>Property 2 (Detection of Forged-Origin Prefix Hijack):</strong> Again, let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation) and no assumption is made about the ASPA deployment status of other ASes.
-            Consider a route received at AS B from Customer, Peer, RS or RS-client that is a forged-origin prefix hijack involving AS A as the forged-origin.
+            Consider a route received at AS B from Customer, Peer, RS, or RS-client that is a forged-origin prefix hijack involving AS A as the forged-origin.
             Assume that the offending AS X is not included in the ASPA of AS A.
             The ASPA-based path validation at AS B always detects such a forged-origin prefix hijack.
           </t>
