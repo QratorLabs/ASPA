@@ -83,8 +83,8 @@
     <abstract>
       <t>
         This document defines a Cryptographic Message Syntax (CMS) protected content type for Autonomous System Provider Authorization (ASPA) objects for use with the Resource Public Key Infrastructure (RPKI).
-        An ASPA is a digitally signed object through which the issuer (i.e., the holder of an Autonomous System identifier) can authorize one or more other Autonomous Systems (ASes) as its transit providers.
-        When validated, an ASPA's eContent can be used for detection and mitigation of route leaks.
+        Through a digitally signed ASPA object the issuer (i.e., the holder of an Autonomous System identifier) can authorize one or more other Autonomous Systems (ASes) as its transit providers.
+        When validated, an ASPA object's eContent can be used for detection and mitigation of route leaks.
       </t>
     </abstract>
 
@@ -115,11 +115,11 @@
       </t>
       <t>
         This specification provides the authorization mechanism mentioned above and can be used to facilitate detection and mitigation of route leaks (see <xref target="RFC7908"/>).
-        The procedures for validating AS_PATHs in BGP UPDATE messages using ASPAs are described in <xref target="I-D.ietf-sidrops-aspa-verification"/>.
+        The procedures for validating AS_PATHs in BGP UPDATE messages using ASPA objects are described in <xref target="I-D.ietf-sidrops-aspa-verification"/>.
       </t>
       <t>
         When a Customer AS makes use of multiple providers, <em>all</em> Provider ASes are to be listed in the ASPA object, including any non-transparent Internet Exchange Point (IXP) Route Server (RS) ASes.
-        Note that the common case for RS ASes at IXPs is to operate transparently (see <xref target="RFC7947" section="2.2.2.1"/>), and transparent IXP Route Servers do not need to be listed as <tt>PAS</tt> in ASPAs.
+        Note that the common case for RS ASes at IXPs is to operate transparently (see <xref target="RFC7947" section="2.2.2.1"/>), and transparent IXP Route Servers do not need to be listed as <tt>PAS</tt> in ASPA objects.
         When the Customer AS does not use any providers for transit, a <tt>PAS</tt> value of AS 0 is used.
       </t>
       <t>
@@ -131,11 +131,11 @@
             This OID appears in the <tt>eContentType</tt> field of the <tt>encapContentInfo</tt> object as well as the content-type signed attribute within the <tt>signerInfo</tt> structure.
           </t>
           <t>
-            The ASN.1 syntax for the ASPA content, which is the payload signed by the <tt>CAS</tt>.
-            The ASPA content is encoded using the ASN.1 <xref target="X.680"/> Distinguished Encoding Rules (DER) <xref target="X.690"/>.
+            The ASN.1 syntax for the ASPA <tt>eContent</tt>, which is the payload signed by the <tt>CAS</tt>.
+            The ASPA object content is encoded using the ASN.1 <xref target="X.680"/> Distinguished Encoding Rules (DER) <xref target="X.690"/>.
           </t>
           <t>
-            The steps required to validate an ASPA beyond the validation steps specified in <xref target="RFC6488"/>.
+            The steps required to validate an ASPA object beyond the validation steps specified in <xref target="RFC6488"/>.
           </t>
         </list>
       </t>
@@ -146,18 +146,18 @@
 
     <section title="ASPA Content Type" anchor="content-type">
       <t>
-        The content-type for an ASPA is defined as <tt>id-ct-ASPA</tt>, which has the numerical value of <tt>1.2.840.113549.1.9.16.1.49</tt>.
+        The content-type for an ASPA object is defined as <tt>id-ct-ASPA</tt>, which has the numerical value of <tt>1.2.840.113549.1.9.16.1.49</tt>.
         This OID <bcp14>MUST</bcp14> appear both within the <tt>eContentType</tt> in the <tt>encapContentInfo</tt> structure as well as the content-type signed attribute within the <tt>signerInfo</tt> structure (see <xref target="RFC6488"/>).
       </t>
     </section>
 
     <section title="ASPA eContent" anchor="content">
       <t>
-        The content of an ASPA identifies the Customer AS (<tt>CAS</tt>) as well as the set of Provider ASes (<tt>SPAS</tt>) that are authorized by the <tt>CAS</tt> to be its providers.
+        The <tt>eContent</tt> of an ASPA object identifies the Customer AS (<tt>CAS</tt>) as well as the set of Provider ASes (<tt>SPAS</tt>) that are authorized by the <tt>CAS</tt> to be its providers.
       </t>
 
       <t>
-        The eContent of an ASPA is an instance of <tt>ASProviderAttestation</tt>, formally defined by the following ASN.1 <xref target="X.680"/> module:
+        The <tt>eContent</tt> of an ASPA object is an instance of <tt>ASProviderAttestation</tt>, formally defined by the following ASN.1 <xref target="X.680"/> module:
       </t>
 
       <sourcecode type="asn.1" src="RPKI-ASPA-2026.asn"/>
@@ -208,11 +208,11 @@
 
     <section title="ASPA Object Validation" anchor="validation">
       <t>
-        Before a Relying Party can use an ASPA to validate a routing announcement, a Relying Party <bcp14>MUST</bcp14> first validate the ASPA object itself.
-        To validate an ASPA, a Relying Party <bcp14>MUST</bcp14> perform all the validation checks specified in <xref target="RFC6488"/> as well as the following additional ASPA-specific validation steps:
+        Before a Relying Party can use an ASPA object to validate a routing announcement, a Relying Party <bcp14>MUST</bcp14> first validate the ASPA object itself.
+        To validate an ASPA object, a Relying Party <bcp14>MUST</bcp14> perform all the validation checks specified in <xref target="RFC6488"/> as well as the following additional ASPA-specific validation steps:
         <list style="symbols">
           <t>
-            The Autonomous System Identifier Delegation Extension (<xref target="RFC3779" section="3"/>) <bcp14>MUST</bcp14> be present in the end-entity (EE) certificate (contained within the ASPA).
+            The Autonomous System Identifier Delegation Extension (<xref target="RFC3779" section="3"/>) <bcp14>MUST</bcp14> be present in the end-entity (EE) certificate (contained within the ASPA object).
           </t>
           <t>
             The EE certificate's Autonomous System Identifier Delegation Extension <bcp14>MUST</bcp14> contain exactly one "id" element (<xref target="RFC3779" section="3.2.3.6"/>) and <bcp14>MUST NOT</bcp14> contain any "inherit" elements (<xref target="RFC3779" section="3.2.3.3"/>) or "range" elements (<xref target="RFC3779" section="3.2.3.7"/>).
@@ -221,10 +221,10 @@
             The the <tt>customerASID</tt> value in the ASPA <tt>eContent</tt> <bcp14>MUST</bcp14> match the <tt>ASId</tt> specified by the EE certificate's Autonomous System Identifier Delegation Extension.
           </t>
           <t>
-            The IP Address Delegation Extension (<xref target="RFC3779" section="2"/>) <bcp14>MUST</bcp14> be absent in the EE certificate (contained within the ASPA).
+            The IP Address Delegation Extension (<xref target="RFC3779" section="2"/>) <bcp14>MUST</bcp14> be absent in the EE certificate (contained within the ASPA object).
           </t>
           <t>
-            The ASPA content fully conforms with all requirements specified above, in <xref target="content"/>.
+            The ASPA <tt>eContent</tt> fully conforms with all requirements specified above, in <xref target="content"/>.
           </t>
         </list>
       </t>
@@ -235,7 +235,7 @@
         <name>One ASPA Object per Customer AS</name>
         <t>
           For any given Customer AS, only a single ASPA object <bcp14>SHOULD</bcp14> be maintained which contains all providers (including any non-transparent RS ASes).
-          The practice of maintaining a single object per Customer AS avoids race conditions during ASPA updates that might impact BGP route propagation.
+          The practice of maintaining a single object per Customer AS avoids race conditions during ASPA object updates that might impact BGP route propagation.
           For the same reason, when an ASPA record is being migrated between different Certification Authority registries, the authorization contents of its instances at those registries <bcp14>SHOULD</bcp14> be identical (remain unchanged) for the duration of the migration.
           See <xref target="I-D.ietf-sidrops-aspa-verification" section="4"/> for additional ASPA registration recommendations.
         </t>
@@ -249,16 +249,16 @@
          Consequently, the <tt>U-SPAS</tt> for a given <tt>CAS</tt> contains AS 0 if and only if all ASPA objects for that <tt>CAS</tt> have a <tt>SPAS</tt> containing only AS 0.
        </t>
        <t>
-         See <xref target="oneaspapercas"/> on avoiding multiple ASPAs for the same <tt>CAS</tt>.
+         See <xref target="oneaspapercas"/> on avoiding multiple ASPAs objects for the same <tt>CAS</tt>.
        </t>
      </section>
 
       <section>
         <name>Use of One-Time Use End Entity Certificates</name>
         <t>
-          Certification Authorities are <bcp14>RECOMMENDED</bcp14> to generate a new key pair for each new ASPA and only sign one ASPA with each EE certificate.
+          Certification Authorities are <bcp14>RECOMMENDED</bcp14> to generate a new key pair for each new ASPA object and only sign one ASPA object with each EE certificate.
           This type of EE certificate is termed a "one-time-use" EE certificate (see <xref target="RFC6487" section="3"/>).
-          The newly generated keypair can be used as entropy for the filename for the new ASPA, see <xref target="filename"/>.
+          The newly generated keypair can be used as entropy for the filename for the new ASPA object, see <xref target="filename"/>.
         </t>
       </section>
 
@@ -295,21 +295,21 @@
 
     <section anchor="Security" title="Security Considerations">
       <t>
-        The purpose of an ASPA is to convey authorization for a Provider AS to provide transit for the Customer AS in the ASPA.
-        Thus, the integrity of an ASPA <bcp14>MUST</bcp14> be established.
-        This ASPA specification makes use of the RPKI signed object format; thus, all security considerations discussed in <xref target="RFC6488"/> also apply to ASPAs.
-        Additionally, the signed object profile uses the CMS signed message format for integrity; thus, ASPAs inherit all security considerations associated with that data structure.
+        The purpose of an ASPA object is to convey authorization for a Provider AS to provide transit for the Customer AS in the ASPA object.
+        Thus, the integrity of an ASPA object <bcp14>MUST</bcp14> be established.
+        This specification makes use of the RPKI signed object format; thus, all security considerations discussed in <xref target="RFC6488"/> also apply to ASPA objects.
+        Additionally, the signed object profile uses the CMS signed message format for integrity; thus, ASPA objects inherit all security considerations associated with that data structure.
       </t>
       <t>
-        The right of the ASPA signer to authorize a Provider AS to provide transit to the Customer AS is established through the use of the address space and AS number PKI as described in <xref target="RFC6480"/>.
-        Specifically, a Relying Party <bcp14>MUST</bcp14> verify the signature on the ASPA using an X.509 certificate issued under this PKI and check that the Customer AS in the ASPA is contained in the certificate's Autonomous System Identifier Delegation extension.
+        The right of the ASPA object signer to authorize a Provider AS to provide transit to the Customer AS is established through the use of the address space and AS number PKI as described in <xref target="RFC6480"/>.
+        Specifically, a Relying Party <bcp14>MUST</bcp14> verify the signature on the ASPA object using an X.509 certificate issued under this PKI and check that the Customer AS in the ASPA <tt>eContent</tt> is contained in the certificate's Autonomous System Identifier Delegation extension.
       </t>
       <t>
-        There is no assumption of confidentiality for the data in an ASPA.
-        There is no explicit authentication associated with an ASPA, since the PKI used for ASPA validation provides authorization but not authentication.
-        Although the ASPA is a signed, application-layer object, there is no intent to convey non-repudiation via an ASPA.
-        The data in an ASPA is self-asserted.
-        When determining the meaning of any data contained in an ASPA, relying parties <bcp14>MUST NOT</bcp14> make any assumptions about the signer beyond the fact that it had sufficient control of the issuing CA to create the object.
+        There is no assumption of confidentiality for the data in an ASPA object.
+        There is no explicit authentication associated with an ASPA object, since the PKI used for validation provides authorization but not authentication.
+        Although an ASPA object is a signed, application-layer object, there is no intent to convey non-repudiation via an ASPA object.
+        The data in an ASPA object is self-asserted.
+        When determining the meaning of any data contained in an ASPA object, relying parties <bcp14>MUST NOT</bcp14> make any assumptions about the signer beyond the fact that it had sufficient control of the issuing CA to create the object.
       </t>
       <t>
         Large ASPA objects might cause strain within the ecosystem, therefore relying parties are advised to limit the number of providers per CAS in order to lessen the impact of exhaustion (see <xref target="upperbound"/>).
@@ -385,7 +385,7 @@
    Required parameters: N/A
    Optional parameters: N/A
    Encoding considerations: binary
-   Security considerations: Carries an RPKI ASPA [RFC-to-be].
+   Security considerations: Carries an RPKI ASPA object [RFC-to-be].
        This media type contains no active content. See
        Section 4 of [RFC-to-be] for further information.
    Interoperability considerations: None
@@ -602,7 +602,7 @@
     <section anchor="example">
       <name>Example ASPA eContent Payload</name>
       <t>
-        Below an example of a DER encoded ASPA eContent is provided with annotation following the '#' character.
+        Below an example of a DER encoded ASPA <tt>eContent</tt> is provided with annotation following the '#' character.
       </t>
       <artwork>
 <![CDATA[
