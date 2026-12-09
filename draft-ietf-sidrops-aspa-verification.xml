@@ -840,7 +840,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
              Again, let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation).
              Assume that AS A's providers, AS P and AS Q, also register ASPA.
              No assumption is made about the ASPA deployment status of any other ASes in the Internet.
-             Consider a route received at AS B from Customer, Peer, RS or RS-client that is a prefix hijack with a forged-path-segment {AS P, AS A} or {AS Q, AS A}.
+             Consider a route received at AS B from Customer, Peer, RS, or RS-client that is a prefix hijack with a forged-path-segment {AS P, AS A} or {AS Q, AS A}.
              That is, the offending AS X attaches this path-segment at the beginning of its (AS X's) route announcement.
              Assume that AS X is not included in the ASPA of AS P or AS Q.
              The ASPA-based path validation at AS B always detects such a forged-path-segment prefix hijack.
