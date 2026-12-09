@@ -320,7 +320,7 @@
 
       <section title="SMI Security for S/MIME Module Identifier registry" toc="exclude">
         <t>
-          IANA is requested to allocate for <tt>id-mod-rpki-aspa-2026</tt> in the "SMI Security for S/MIME Module Identifier (1.2.840.113549.1.9.16.0)" registry under the "Structure of Management Information (SMI) Numbers (MIB Module Registrations)" registry group as follows:
+          IANA is requested to allocate a value for <tt>id-mod-rpki-aspa-2026</tt> in the "SMI Security for S/MIME Module Identifier (1.2.840.113549.1.9.16.0)" registry under the "Structure of Management Information (SMI) Numbers (MIB Module Registrations)" registry group as follows:
         </t>
         <table>
           <thead>
