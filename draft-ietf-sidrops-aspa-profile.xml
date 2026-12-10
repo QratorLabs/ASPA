@@ -467,8 +467,9 @@
         <contact fullname="Mohamed Boucadair"/>,
         <contact fullname="Jean-Michel Combes"/>,
         <contact fullname="Rich Salz"/>,
-        and
         <contact fullname="Jen Linkova"/>
+        and
+        <contact fullname="Mike Bishop"/>
         for review and several suggestions for improvements.
       </t>
     </section>
@@ -496,6 +497,7 @@
       <?rfc include="reference.RFC.2119.xml"?>
       <?rfc include="reference.RFC.3779.xml"?>
       <?rfc include="reference.RFC.5652.xml"?>
+      <xi:include href="https://xml2rfc.ietf.org/public/rfc/bibxml/reference.RFC.6268.xml"/>
       <?rfc include="reference.RFC.6481.xml"?>
       <?rfc include="reference.RFC.6488.xml"?>
       <?rfc include="reference.RFC.8174.xml"?>
