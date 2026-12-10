@@ -385,16 +385,16 @@
    Optional parameters: N/A
    Encoding considerations: binary
    Security considerations: Carries an RPKI ASPA object [RFC-to-be].
-       This media type contains no active content. See
-       Section 4 of [RFC-to-be] for further information.
+       This media type contains no active content.
    Interoperability considerations: None
    Published specification: [RFC-to-be]
    Applications that use this media type: Tools used by
        RPKI operators.
    Additional information:
      Content: This media type is a signed object, as defined
-         in [RFC6488], which contains a payload of a list of
-         AS identifiers as defined in [RFC-to-be].
+         in [RFC6488], containing a payload used to convey
+         authorization for a Provider AS to provide transit for
+         the Customer AS in order to detect and mitigate route leaks.
      Magic number(s): None
      File extension(s): .asa
      Macintosh file type code(s):
