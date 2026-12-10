@@ -301,8 +301,7 @@
         Additionally, the signed object profile uses the CMS signed message format for integrity; thus, ASPA objects inherit all security considerations associated with that data structure.
       </t>
       <t>
-        The right of the ASPA object signer to authorize a Provider AS to provide transit to the Customer AS is established through the use of the address space and AS number PKI as described in <xref target="RFC6480"/>.
-        Specifically, a Relying Party <bcp14>MUST</bcp14> verify the signature on the ASPA object using an X.509 certificate issued under this PKI and check that the Customer AS in the ASPA <tt>eContent</tt> is contained in the certificate's Autonomous System Identifier Delegation extension.
+        The right of the ASPA object signer to authorize a Provider AS to provide transit to the Customer AS is established through the use of the address space and AS number PKI as described in <xref target="RFC6480"/>, see <xref target="validation"/> for the specific requirements.
       </t>
       <t>
         There is no assumption of confidentiality for the data in an ASPA object.
