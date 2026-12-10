@@ -458,7 +458,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="ASPA Validation Examples" anchor="examples">
         <t>
-         Examples of AS_PATH validation using the above procedures (Sections <xref target="principles" format="counter"/>, <xref target="Upflow" format="counter"/>, and <xref target="Downflow" format="counter"/>) for illustrative network topologies are provided online (see <xref target="aspa-examples"/>).
+         Examples of AS_PATH validation using the above procedures (Sections <xref target="principles" format="counter"/> through <xref target="Downflow" format="counter"/>) for illustrative network topologies are provided online (see <xref target="aspa-examples"/>).
         </t>
       </section>
 
@@ -526,7 +526,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
       <section title="Manipulation of AS_PATH by Provider">
         <t>
           A Provider may hijack prefixes of its direct or indirect customers by using a forged-origin/forged-path-segment AS_PATH.
-          It may also manipulate the AS_PATH of routes that are sent to its customers.
+          It may also manipulate in other ways the AS_PATH of routes that are sent to its customers.
           ASPA provides limited detection for these attacks.
         </t>
         <t>
@@ -647,7 +647,6 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
       <?rfc include="reference.RFC.6483.xml"?>
       <?rfc include="reference.RFC.9582.xml"?>
       <?rfc include="reference.RFC.7908.xml"?>
-
       <reference anchor="Peerlock" target="https://www.nanog.org/sites/default/files/Snijders_Everyday_Practical_Bgp.pdf">
         <front>
           <title>Peerlock</title>
@@ -766,7 +765,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
     <section anchor="Acknowledgments" title="Acknowledgments">
       <t>
-        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
+        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron, and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
         For the implementation and testing of the procedures in the document, the authors wish to thank Claudio Jeker and Theo Buehler <xref target="bgpd"/>; Kyehwan Lee and Oliver Borchert <xref target="BGP-SRx"/>; Katerina Kubecova and Maria Matejka <xref target="BIRD"/>; Tassilo Tanneberger, Carl Seifert, Moritz Schulz, and Matthias Braeuer <xref target="RTRlib"/>; and Csaba Mate <xref target="FreeRTR"/>.
       </t>
     </section>
@@ -840,7 +839,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
              Again, let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation).
              Assume that AS A's providers, AS P and AS Q, also register ASPA.
              No assumption is made about the ASPA deployment status of any other ASes in the Internet.
-             Consider a route received at AS B from Customer, Peer, RS, or RS-client that is a prefix hijack with a forged-path-segment {AS P, AS A} or {AS Q, AS A}.
+             Consider a route received at AS B from a Customer, Peer, RS, or RS-client that is a prefix hijack with a forged-path-segment {AS P, AS A} or {AS Q, AS A}.
              That is, the offending AS X attaches this path-segment at the beginning of its (AS X's) route announcement.
              Assume that AS X is not included in the ASPA of AS P or AS Q.
              The ASPA-based path validation at AS B always detects such a forged-path-segment prefix hijack.
