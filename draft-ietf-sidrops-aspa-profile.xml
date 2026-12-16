@@ -354,9 +354,9 @@
         </table>
       </section>
 
-      <section title="RPKI Signed Object registry" toc="exclude">
+      <section title="RPKI Signed Objects registry" toc="exclude">
         <t>
-          IANA is requested to make permanent in the "RPKI Signed Object" registry under the "Resource Public Key Infrastructure (RPKI)" registry group as follows:
+          IANA is requested to make permanent in the "RPKI Signed Objects" registry under the "Resource Public Key Infrastructure (RPKI)" registry group as follows:
         </t>
         <table>
           <thead>
@@ -368,9 +368,9 @@
         </table>
       </section>
 
-      <section title="RPKI Repository Name Scheme registry" toc="exclude">
+      <section title="RPKI Repository Name Schemes registry" toc="exclude">
         <t>
-          IANA is requested to make permanent in the "RPKI Repository Name Scheme" registry under the "Resource Public Key Infrastructure (RPKI)" registry group as follows:
+          IANA is requested to make permanent in the "RPKI Repository Names Scheme" registry under the "Resource Public Key Infrastructure (RPKI)" registry group as follows:
         </t>
         <table>
           <thead>
@@ -384,7 +384,7 @@
 
       <section title="Media Types registry" toc="exclude">
         <t>
-          The IANA is requested to register the media type application/rpki-aspa in the "Media Type" registry as follows:
+          The IANA is requested to register the media type application/rpki-aspa in the "Media Types" registry as follows:
         </t>
         <artwork>
 <![CDATA[
