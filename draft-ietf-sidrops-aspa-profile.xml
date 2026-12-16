@@ -100,7 +100,7 @@
     <section title="Introduction" anchor="intro">
       <t>
         The primary purpose of the Resource Public Key Infrastructure (RPKI) <xref target="RFC6480"/> is to improve security in the global Internet routing system.
-        As part of this infrastructure, a mechanism is needed for Autonomous Systems (AS) operators, in their capacity as customers, to designate and authorize other ASes as their provider(s).
+        As part of this infrastructure, a mechanism is needed for Autonomous System (AS) operators, in their capacity as customers, to designate and authorize other ASes as their provider(s).
         A Provider AS (<tt>PAS</tt>) is a network providing connectivity between networks - it provides transit services to customers.
         That is:
         <list style="letters">
@@ -121,6 +121,7 @@
         When a Customer AS makes use of multiple providers, <em>all</em> Provider ASes are to be listed in the ASPA object, including any non-transparent Internet Exchange Point (IXP) Route Server (RS) ASes.
         Note that the common case for RS ASes at IXPs is to operate transparently (see <xref target="RFC7947" section="2.2.2.1"/>), and transparent IXP Route Servers do not need to be listed as <tt>PAS</tt> in ASPA objects.
         When the Customer AS does not use any providers for transit (e.g., transit-free networks or networks not intended to appear in the global routing table), a <tt>PAS</tt> value of AS 0 is used.
+        If not all providers are listed, network reachability issues may occur, see <xref target="I-D.ietf-sidrops-aspa-verification" section="4"/> and <xref target="I-D.ietf-sidrops-aspa-verification" section="7.2"/> for more information on registration and correctness of ASPA objects in context of BGP AS_PATH validation.
       </t>
       <t>
         This CMS-protected <xref target="RFC5652"/> content-type definition conforms to the <xref target="RFC6488"/> template for RPKI signed objects.
@@ -469,9 +470,10 @@
         <contact fullname="Loganaden Velvindron"/>,
         <contact fullname="Mohamed Boucadair"/>,
         <contact fullname="Jean-Michel Combes"/>,
-        <contact fullname="Jen Linkova"/>
+        <contact fullname="Jen Linkova"/>,
+        <contact fullname="Mike Bishop"/>,
         and
-        <contact fullname="Mike Bishop"/>
+        <contact fullname="Mahesh Jethanandani"/>
         for review and several suggestions for improvements.
       </t>
     </section>
@@ -606,7 +608,7 @@
     <section anchor="example">
       <name>Example ASPA eContent Payload</name>
       <t>
-        Below an example of a DER encoded ASPA <tt>eContent</tt> is provided with annotation following the '#' character.
+        Below, an example of a DER encoded ASPA <tt>eContent</tt> is provided with annotation following the '#' character.
       </t>
       <artwork>
 <![CDATA[
@@ -664,7 +666,7 @@ ODQs45DOzZ5UqKhzPPZ5iAMZ3kQddEZ4OX8khoEp6wGX/fJK6C0AUvaht+Q=
 ]]>
       </artwork>
     <t>
-      The above should decode as following:
+      The above should decode as follows:
     </t>
     <artwork>
 <![CDATA[
