@@ -238,7 +238,7 @@
       <section anchor="oneaspapercas">
         <name>One ASPA Object per Customer AS</name>
         <t>
-          For any given Customer AS, only a single ASPA object <bcp14>SHOULD</bcp14> be maintained which contains all providers (including any non-transparent RS ASes).
+          For any given Customer AS, only a single ASPA object <bcp14>SHOULD</bcp14> be maintained by the <tt>CAS</tt> resource holder which contains all providers (including any non-transparent RS ASes).
           The practice of maintaining a single object per Customer AS avoids race conditions during ASPA object updates that might impact BGP route propagation.
           For the same reason, when an ASPA record is being migrated between different Certification Authority registries, the authorization contents of its instances at those registries <bcp14>SHOULD</bcp14> be identical (remain unchanged) for the duration of the migration.
           See <xref target="I-D.ietf-sidrops-aspa-verification" section="4"/> for additional ASPA registration recommendations.
