@@ -454,7 +454,7 @@
       <section>
         <name>Deployment Status</name>
         <t>
-          As of November 2026, roughly 4,000 ASPA objects have been published in the global RPKI.
+          As of December 2026, roughly 4,700 ASPA objects have been published in the global RPKI.
           See <tt>https://console.rpki-client.org/aspa.html</tt> for an up-to-date overview.
         </t>
       </section>
