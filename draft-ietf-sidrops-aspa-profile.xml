@@ -228,6 +228,9 @@
             The ASPA <tt>eContent</tt> fully conforms with all requirements specified above, in <xref target="content"/>.
           </t>
         </list>
+        <t>
+          If any of the above checks fail, the ASPA object in its entirety <bcp14>MUST</bcp14> be considered invalid and an error <bcp14>SHOULD</bcp14> be logged.
+        </t>
       </t>
     </section>
 
@@ -283,6 +286,7 @@
           For the above reasons, Relying Parties <bcp14>SHOULD</bcp14> support limiting the number of Provider ASes in the <tt>U-SPAS</tt> for a given <tt>CAS</tt>.
           At the time of writing, operational considerations suggest an upper bound value between 4,000 and 10,000 Provider ASes per <tt>CAS</tt> as default threshold.
           If this threshold is exceeded for a given <tt>CAS</tt>, Relying Party implementations <bcp14>MUST</bcp14> treat <em>all</em> ASPA objects related to that <tt>CAS</tt> as invalid, i.e., not emit a partial list of Provider ASes for that <tt>CAS</tt>.
+          A partial list would cause routes through the omitted Provider ASes to be evaluated as Invalid by the AS_PATH validation procedures of <xref target="I-D.ietf-sidrops-aspa-verification"/>, whereas with no list the <tt>CAS</tt> is treated as one for which no ASPA objects exists.
           Additionally, an error <bcp14>SHOULD</bcp14> be logged in the local system, indicating the <tt>CAS</tt> for which the threshold was exceeded.
         </t>
         <t>
@@ -310,6 +314,10 @@
         Although an ASPA object is a signed, application-layer object, there is no intent to convey non-repudiation via an ASPA object.
         The data in an ASPA object is self-asserted.
         When determining the meaning of any data contained in an ASPA object, relying parties <bcp14>MUST NOT</bcp14> make any assumptions about the signer beyond the fact that it had sufficient control of the issuing CA to create the object.
+      </t>
+      <t>
+        The content of ASPA objects directly affects the outcome of ASPA-based AS_PATH validation in other networks.
+        If a Provider AS or a non-transparent RS AS is missing from the ASPA object for a a <tt>CAS</tt>, routes of that <tt>CAS</tt> propagated through it can be evaluated as Invalid wherever such validation is deployed; if an AS is listed erroneously, route leak detection capabilities are reduced.
       </t>
       <t>
         Large ASPA objects might cause strain within the ecosystem, therefore relying parties are advised to limit the number of providers per CAS in order to lessen the impact of exhaustion (see <xref target="upperbound"/>).
