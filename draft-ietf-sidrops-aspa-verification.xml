@@ -240,7 +240,7 @@
           </list>
         </t>
         <t>
-          If a BGP speaker applies ASPA procedures to an AS_PATH without first enforcing the above checks, any route that fails either condition (i.e., it contains an AS_SET or has a mismatched neighbor ASN) is evaluated as Invalid by the ASPA validation procedures (<xref target="Upflow"/> and <xref target="Downflow"/>).
+          If a BGP speaker applies ASPA procedures to an AS_PATH without first enforcing the above checks, any route that fails either condition (i.e., it contains an AS_SET, or has a mismatched neighbor ASN unless received from an RS) is evaluated as Invalid by the ASPA validation procedures (<xref target="Upflow"/> and <xref target="Downflow"/>).
         </t>
       </section>
 
