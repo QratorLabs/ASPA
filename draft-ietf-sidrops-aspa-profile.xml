@@ -120,7 +120,7 @@
       <t>
         When a Customer AS makes use of multiple providers, <em>all</em> Provider ASes are to be listed in the ASPA object, including any non-transparent Internet Exchange Point (IXP) Route Server (RS) ASes.
         Note that the common case for RS ASes at IXPs is to operate transparently (see <xref target="RFC7947" section="2.2.2.1"/>), and transparent IXP Route Servers do not need to be listed as <tt>PAS</tt> in ASPA objects.
-        When the Customer AS does not use any providers for transit (e.g., transit-free networks or networks not intended to appear in the global routing table), a <tt>PAS</tt> value of AS 0 is used.
+        When the Customer AS does not use any providers for transit and is not a client of any non-transparent IXP RS (e.g., transit-free networks or networks not intended to appear in the global routing table), a <tt>PAS</tt> value of AS 0 is used.
         If not all providers are listed, network reachability issues may occur, see <xref target="I-D.ietf-sidrops-aspa-verification" section="4"/> and <xref target="I-D.ietf-sidrops-aspa-verification" section="7.2"/> for more information on registration and correctness of ASPA objects in context of BGP AS_PATH validation.
       </t>
       <t>
@@ -255,6 +255,9 @@
        <t>
          See <xref target="oneaspapercas"/> on avoiding multiple ASPAs objects for the same <tt>CAS</tt>.
        </t>
+       <t>
+         See <xref target="upperbound"/> on avoiding conveying partial lists for the same <tt>CAS</tt>.
+       </t>
      </section>
 
       <section>
@@ -285,7 +288,10 @@
         <t>
           For the above reasons, Relying Parties <bcp14>SHOULD</bcp14> support limiting the number of Provider ASes in the <tt>U-SPAS</tt> for a given <tt>CAS</tt>.
           At the time of writing, operational considerations suggest an upper bound value between 4,000 and 10,000 Provider ASes per <tt>CAS</tt> as default threshold.
+        </t>
+        <t>
           If this threshold is exceeded for a given <tt>CAS</tt>, Relying Party implementations <bcp14>MUST</bcp14> treat <em>all</em> ASPA objects related to that <tt>CAS</tt> as invalid, i.e., not emit a partial list of Provider ASes for that <tt>CAS</tt>.
+          Likewise, where the <tt>U-SPAS</tt> for a <tt>CAS</tt> cannot be conveyed in full (for example, does not fit within a single RPKI-To-Router ASPA PDU), a partial list <bcp14>MUST NOT</bcp14> be emitted for that <tt>CAS</tt>.
           A partial list would cause routes through the omitted Provider ASes to be evaluated as Invalid by the AS_PATH validation procedures of <xref target="I-D.ietf-sidrops-aspa-verification"/>, whereas with no list the <tt>CAS</tt> is treated as one for which no ASPA objects exists.
           Additionally, an error <bcp14>SHOULD</bcp14> be logged in the local system, indicating the <tt>CAS</tt> for which the threshold was exceeded.
         </t>
