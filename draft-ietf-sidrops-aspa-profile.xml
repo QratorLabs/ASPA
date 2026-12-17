@@ -263,7 +263,7 @@
       <section>
         <name>Use of One-Time Use End Entity Certificates</name>
         <t>
-          Certification Authorities are <bcp14>RECOMMENDED</bcp14> to generate a new key pair for each new ASPA object and only sign one ASPA object with each EE certificate.
+          Certification Authorities are <bcp14>MUST</bcp14> to generate a new key pair for each new ASPA object and only sign one ASPA object with each EE certificate.
           This type of EE certificate is termed a "one-time-use" EE certificate (see <xref target="RFC6487" section="3"/>).
           The newly generated keypair can be used as entropy for the filename for the new ASPA object, see <xref target="filename"/>.
         </t>
@@ -272,7 +272,7 @@
       <section anchor="filename">
         <name>ASPA Object Filenames</name>
         <t>
-          For optimal ASPA object propagation, Certification Authorities <bcp14>SHOULD</bcp14> follow the guidelines for naming ASPA objects based on <xref target="RFC6481" section="2.2"/>, i.e., convert the 160-bit hash of the EE's public key value into a 27-character string using Base 64 Encoding with the URL and Filename Safe Alphabet (see <xref target="RFC4648" section="5"/>).
+          For optimal ASPA object propagation, Certification Authorities should follow the guidelines for naming ASPA objects based on <xref target="RFC6481" section="2.2"/>, i.e., convert the 160-bit hash of the EE's public key value into a 27-character string using Base 64 Encoding with the URL and Filename Safe Alphabet (see <xref target="RFC4648" section="5"/>).
           See <xref target="I-D.ietf-sidrops-publication-server-bcp" section="5.7"/> for more information and considerations.
         </t>
       </section>
@@ -286,7 +286,7 @@
           Also, limiting the number of providers per CAS is useful to reduce denial-of-service (DoS) attack vectors aimed at exhausting Relying Parties and BGP routers.
         </t>
         <t>
-          For the above reasons, Relying Parties <bcp14>SHOULD</bcp14> support limiting the number of Provider ASes in the <tt>U-SPAS</tt> for a given <tt>CAS</tt>.
+          For the above reasons, Relying Parties <bcp14>MUST</bcp14> support limiting the number of Provider ASes in the <tt>U-SPAS</tt> for a given <tt>CAS</tt>.
           At the time of writing, operational considerations suggest an upper bound value between 4,000 and 10,000 Provider ASes per <tt>CAS</tt> as default threshold.
         </t>
         <t>
@@ -298,7 +298,7 @@
         <t>
           The recommended threshold range was determined following careful observations on the state at the time of writing and projected state of the global Internet routing system.
           Specifically, the range is selected to provide ample room for growth, while also reducing the potential for DoS.
-          Implementers and operators are <bcp14>RECOMMENDED</bcp14> to periodically review whether imposed upper bounds are aligned with the growth curve of the global Internet routing system.
+          Implementers and operators are recommended to periodically review whether imposed upper bounds are aligned with the growth curve of the global Internet routing system.
         </t>
       </section>
 
@@ -487,8 +487,9 @@
         <contact fullname="Jen Linkova"/>,
         <contact fullname="Mike Bishop"/>,
         <contact fullname="Mahesh Jethanandani"/>,
+        <contact fullname="Ketan Talaulikar"/>,
         and
-        <contact fullname="Ketan Talaulikar"/>
+        <contact fullname="Deb Cooley"/>
         for review and several suggestions for improvements.
       </t>
     </section>
