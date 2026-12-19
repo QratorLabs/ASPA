@@ -178,7 +178,7 @@
       <t>
         For path validation purposes in this document, the peering relationships an AS can have in relation to a neighbor AS are Customer, Provider, Peer, Route Server (RS), RS-client, and Complex.
         These peering relationships are defined in <xref target="RFC9234"/>.
-        All peering relationships are defined locally.
+        All peering relationships are configured locally.
       </t>
     </section>
 
@@ -362,7 +362,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
         </t>
 
         <t>
-          Below are formal procedures for path validation depending on the peering relationship between the receiving AS and its neighbor.
+          Below are formal procedures for path validation depending on the peering relationship between the receiving AS and its neighbor (see <xref target="role"/>).
           These procedures use the COMPRESSED_AS_PATH and the above-defined parameters max_up_ramp, min_up_ramp, max_down_ramp, and min_down_ramp.
         </t>
       </section>
@@ -474,22 +474,31 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
         </t>
       </section>
 
-      <section title="BGP Roles" anchor="role">
+      <section title="BGP Roles Determine the Validation Algorithm" anchor="role">
         <t>
-          When ASPA-based AS_PATH validation is deployed, the BGP Role configuration parameter and its cross-check in a BGP OPEN message as specified in <xref target="RFC9234"/> are RECOMMENDED.
-          The BGP Roles facilitate automating the use of the above-described AS_PATH validation procedures, helping to distinguish whether upstream or downstream procedures should be applied.
-          The automatic BGP Role cross-check <xref target="RFC9234"/> should facilitate more accurate and effective deployment of ASPA. 
-        </t>
-      </section>
-
-      <section title="Complex Peering Relationships" anchor="complex">
-        <t>
-          If multiple eBGP sessions can segregate the Complex peering relationship into eBGP sessions with normal peering relationships, the receiving/validating AS MUST select the algorithm (per <xref target="Upflow"/> or <xref target="Downflow"/>) for each of the normal sessions based on its peering relation type.
+          BGP Role <xref target="RFC9234"/> configurations are required to facilitate automatic selection of the above-described AS_PATH validation procedures.
         </t>
         <t>
-          If a Complex peering relationship cannot be segregated (i.e., when a Complex relationship occurs within a single eBGP session), an operator can achieve an equivalent outcome by applying the appropriate algorithm (<xref target="Upflow"/> or <xref target="Downflow"/>) on a per-prefix basis corresponding to the peering relationship for each prefix.
-          If this option is not feasible, then an operator MAY apply the algorithm for downstream paths (<xref target="Downflow"/>) to avoid false positives.
-          However, because the downstream procedure also allows consideration of routes that the neighbor learned from its own providers or lateral peers, a route leak by the neighbor on a prefix for which it acts as a Customer or Peer might not be detected.
+          In order to apply the AS_PATH validation procedures to routes received from a neighbor, the BGP Role <xref target="RFC9234"/> MUST be configured on the eBGP session with that neighbor, or, in the case of a Complex peering relationship within a single eBGP session, a local Role MUST be configured in the import policy for that session.
+          The algorithm (<xref target="Upflow"/> or <xref target="Downflow"/>) is selected as follows:
+        </t>
+        <t>
+          <list style="numbers">
+            <t>
+              If a BGP Role is configured on the eBGP session, the algorithm is selected based on that BGP Role and is applied to all routes received on that session.
+            </t>
+            <t>
+              In the case of a Complex peering relationship that is not segregated, a BGP Role cannot be configured on the eBGP session (see <xref target="RFC9234" section="6"/>).
+              In this case, a local Role is configured on a per-prefix basis in the import policy for that session, the algorithm is selected on a per-prefix basis based on that configuration and is applied to the routes for those prefixes.
+            </t>
+            <t>
+              If neither a BGP Role is configured on the eBGP session nor a local Role is configured in the import policy for a given route, the algorithm cannot be selected, the procedures are not applied, and the outcome for that route is "Unknown".
+            </t>
+          </list>
+        </t>
+        <t>
+          In summary, the AS_PATH validation procedures MUST NOT be applied to a route unless a BGP Role is configured on the eBGP session on which the route was received, or a local Role is configured for the route's prefix in the import policy for that session.
+          If neither is configured for a route, the outcome of ASPA-based AS_PATH validation for that route MUST be "Unknown".
         </t>
       </section>
 
@@ -781,7 +790,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
       <section title="Only to Customer (OTC) Attribute" anchor="OTC">
         <t>
           While the ASPA-based AS_PATH validation method (<xref target="validate"/>, <xref target="mitigation"/>) detects and mitigates route leaks that were created by preceding ASes listed in the AS_PATH, it lacks the ability to prevent the local AS from initiating a route leak towards its neighbor.
-          ASPA validation may also fail to detect route leaks in the presence of Complex relations in the AS_PATH. The Only to Customer (OTC) attribute complements ASPA by addressing these limitations (see <xref target="RFC9234" section="5"/>).
+          ASPA validation may also fail to detect route leaks in the presence of Complex peering relationships in the AS_PATH. The Only to Customer (OTC) attribute complements ASPA by addressing these limitations (see <xref target="RFC9234" section="5"/>).
         </t>
       </section>
 
