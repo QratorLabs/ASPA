@@ -476,9 +476,14 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="BGP Roles" anchor="role">
         <t>
-          When ASPA-based AS_PATH validation is deployed, the BGP Role configuration parameter and its cross-check in a BGP OPEN message as specified in <xref target="RFC9234"/> are RECOMMENDED.
-          The BGP Roles facilitate automating the use of the above-described AS_PATH validation procedures, helping to distinguish whether upstream or downstream procedures should be applied.
-          The automatic BGP Role cross-check <xref target="RFC9234"/> should facilitate more accurate and effective deployment of ASPA. 
+          When ASPA-based AS_PATH validation is deployed, it is RECOMMENDED to use the locally configured BGP Role <xref target="RFC9234"/> to select the appropriate validation procedure automatically.
+        </t>
+        <t>
+          If the local BGP Role is Provider, RS, RS-client, or Peer, the upstream procedure specified in <xref target="Upflow"/> MUST be applied.
+          If the local BGP Role is Customer, the downstream procedure specified in <xref target="Downflow"/> MUST be applied.
+        </t>
+        <t>
+          The BGP Role cross-check specified in <xref target="RFC9234" section="4.2"/> helps detect role mismatches that could lead to the selection of the wrong validation procedure.
         </t>
       </section>
 
