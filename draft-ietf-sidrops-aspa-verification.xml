@@ -146,13 +146,9 @@
     </section>
 
     <section title="Requirements Language" anchor="req">
-        <t>
-    The key words "<bcp14>MUST</bcp14>", "<bcp14>MUST NOT</bcp14>", "<bcp14>REQUIRED</bcp14>", "<bcp14>SHALL</bcp14>", "<bcp14>SHALL
-    NOT</bcp14>", "<bcp14>SHOULD</bcp14>", "<bcp14>SHOULD NOT</bcp14>", "<bcp14>RECOMMENDED</bcp14>", "<bcp14>NOT RECOMMENDED</bcp14>",
-    "<bcp14>MAY</bcp14>", and "<bcp14>OPTIONAL</bcp14>" in this document are to be interpreted as
-    described in BCP&nbsp;14 <xref target="RFC2119"/> <xref target="RFC8174"/>
-    when, and only when, they appear in all capitals, as shown here.
-        </t>
+      <t>
+        The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP&nbsp;14 <xref target="RFC2119"/> <xref target="RFC8174"/> when, and only when, they appear in all capitals, as shown here.
+      </t>
     </section>
 
     <section title="Terminology and List of Acronyms" anchor="terminology">
@@ -185,16 +181,16 @@
     <section title="ASPA Registration Recommendations" anchor="rec1">
       <t>
         ASPA registration improves the accuracy of ASPA-based AS_PATH validation in routing systems.
-        An ASPA registration MUST list the union of all non-transparent RS ASes at which the CAS is an RS-client and all Provider ASes for the CAS.
-        An AS MUST include a Provider AS in its SPAS regardless of whether it provides connectivity for only IPv4 or only IPv6 or both.
+        An ASPA registration <bcp14>MUST</bcp14> list the union of all non-transparent RS ASes at which the CAS is an RS-client and all Provider ASes for the CAS.
+        An AS <bcp14>MUST</bcp14> include a Provider AS in its SPAS regardless of whether it provides connectivity for only IPv4 or only IPv6 or both.
         Note that the common case for RS ASes at IXPs is to operate transparently (see <xref target="RFC7947" section="2.2.2.1"/>), and transparent IXP Route Servers do not need to be listed as Provider ASes in ASPAs.
       </t>
       <t>
-        In the Complex relationship case (<xref target="terminology"/> and <xref target="RFC9234"/>), an AS MUST include the neighbor AS in its SPAS if the neighbor plays the Provider role for all or a subset of received or sent prefixes.
+        In the Complex relationship case (<xref target="terminology"/> and <xref target="RFC9234"/>), an AS <bcp14>MUST</bcp14> include the neighbor AS in its SPAS if the neighbor plays the Provider role for all or a subset of received or sent prefixes.
         Thus, if two ASes are exporting both customer and non-customer routes to each other, each AS registers its ASPA including the other AS in its SPAS.
       </t>
       <t>
-        When registering an ASPA for an AS Confederation <xref target="RFC5065"/>, the Confederation's AS Confederation Identifier MUST be used as the CAS, with the SPAS representing the union of the external Provider ASes and non-transparent RS ASes across all of its Member-ASes.
+        When registering an ASPA for an AS Confederation <xref target="RFC5065"/>, the Confederation's AS Confederation Identifier <bcp14>MUST</bcp14> be used as the CAS, with the SPAS representing the union of the external Provider ASes and non-transparent RS ASes across all of its Member-ASes.
       </t>
       <t>
         An ASPA object showing only AS 0 as a provider AS is referred to as an AS0 ASPA.
@@ -202,7 +198,7 @@
         Registering an AS0 ASPA is a statement by the registering AS that it has no transit providers, and it is also not an RS-client at a non-transparent RS AS.
       </t>
       <t>
-        Resource holders SHOULD register all provider authorizations for a given CAS in a single ASPA object.
+        Resource holders <bcp14>SHOULD</bcp14> register all provider authorizations for a given CAS in a single ASPA object.
         While the registration of multiple ASPA objects for a CAS is not technically restricted, the use of a single ASPA object is advisable because multiple objects for the same CAS can introduce race conditions during updates, which may affect route propagation.
         It is recommended that implementers of Certification Authority (CA) software for ASPA registration reinforce the practice of using a single ASPA object.
       </t>
@@ -210,10 +206,10 @@
         An AS may maintain standby providers for specific operational scenarios. 
         For example, an AS might temporarily route traffic through a DDoS mitigation provider. 
         Another use case involves bridging isolated segments, where an AS might use an emergency provider to receive routes with its own ASN in the AS_PATH. 
-        It is RECOMMENDED to add such standby or emergency providers in the ASPA object in advance to prevent race conditions between global ASPA distribution and route propagation.
+        It is <bcp14>RECOMMENDED</bcp14> to add such standby or emergency providers in the ASPA object in advance to prevent race conditions between global ASPA distribution and route propagation.
       </t>
       <t>
-        During a transition process between different certification authority registries, the ASPA records SHOULD be kept identical in all relevant registries.
+        During a transition process between different certification authority registries, the ASPA records <bcp14>SHOULD</bcp14> be kept identical in all relevant registries.
       </t>
     </section>
 
@@ -227,15 +223,15 @@
       <section title="Interaction with Other AS_PATH Checks" anchor="aspath-syntax">
         <t>
           The following AS_PATH checks and error handling are complementary to the ASPA-based AS_PATH validation.
-          If they are implemented, they MUST be applied prior to the ASPA-based AS_PATH validation.
+          If they are implemented, they <bcp14>MUST</bcp14> be applied prior to the ASPA-based AS_PATH validation.
         </t>
         <t>
           <list style="numbers">
             <t>
-              <xref target="RFC9774" section="3"/> specifies: "MUST use the 'treat-as-withdraw' error handling behavior per <xref target="RFC7606"/> upon reception of BGP UPDATE messages containing AS_SETs or AS_CONFED_SETs in the AS_PATH or AS4_PATH <xref target="RFC6793"/>".
+              <xref target="RFC9774" section="3"/> specifies: "<bcp14>MUST</bcp14> use the 'treat-as-withdraw' error handling behavior per <xref target="RFC7606"/> upon reception of BGP UPDATE messages containing AS_SETs or AS_CONFED_SETs in the AS_PATH or AS4_PATH <xref target="RFC6793"/>".
             </t>
             <t>
-              <xref target="RFC4271" section="6.3"/> specifies: "If the UPDATE message is received from an external peer, the local system MAY check whether the leftmost (with respect to the position of octets in the protocol message) AS in the AS_PATH attribute is equal to the autonomous system number of the peer that sent the message." A standard exception to this check is made for routes received from a transparent Internet Exchange (IX) route server (see <xref target="RFC7947" section="2.2.2.1"/>). The error handling associated with this check is specified in <xref target="RFC7606" section="3e"/>.
+              <xref target="RFC4271" section="6.3"/> specifies: "If the UPDATE message is received from an external peer, the local system <bcp14>MAY</bcp14> check whether the leftmost (with respect to the position of octets in the protocol message) AS in the AS_PATH attribute is equal to the autonomous system number of the peer that sent the message." A standard exception to this check is made for routes received from a transparent Internet Exchange (IX) route server (see <xref target="RFC7947" section="2.2.2.1"/>). The error handling associated with this check is specified in <xref target="RFC7606" section="3e"/>.
             </t>
           </list>
         </t>
@@ -431,21 +427,21 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
       <section title="Mitigation Policy" anchor="mitigation">
         <t>
          The specific configuration of a mitigation policy based on AS_PATH validation using ASPA is at the discretion of the network operator.
-         The following policy is RECOMMENDED unless overridden by local operational requirements.
+         The following policy is <bcp14>RECOMMENDED</bcp14> unless overridden by local operational requirements.
         </t>
         <t>
         <strong>Invalid</strong>:
-         If the AS_PATH is determined to be Invalid, then the route SHOULD be considered ineligible for route selection (see <xref target="terminology"/>) and MUST be kept in the Adj-RIB-In for potential future re-evaluation (see <xref target="RFC9324"/>).
+         If the AS_PATH is determined to be Invalid, then the route <bcp14>SHOULD</bcp14> be considered ineligible for route selection (see <xref target="terminology"/>) and <bcp14>MUST</bcp14> be kept in the Adj-RIB-In for potential future re-evaluation (see <xref target="RFC9324"/>).
         </t>
         <t>
         <strong>Valid or Unknown</strong>:
-         When a route is evaluated as Unknown (using ASPA-based AS_PATH validation), it SHOULD be treated at the same preference level as a route evaluated as Valid.
+         When a route is evaluated as Unknown (using ASPA-based AS_PATH validation), it <bcp14>SHOULD</bcp14> be treated at the same preference level as a route evaluated as Valid.
         </t>
       </section>
       <section title="Route Re-evaluation" anchor="re-evaluation">
         <t>
         The ASPA data used by a validating eBGP speaker are expected to change over time.
-        Regardless of the mitigation policy in use, when the U-SPAS entry for a CAS is added, removed, or modified, the eBGP speaker MUST re-evaluate the AS_PATH of all affected routes, apply the mitigation policy, and run the BGP decision process <xref target="RFC4271"/> if needed.
+        Regardless of the mitigation policy in use, when the U-SPAS entry for a CAS is added, removed, or modified, the eBGP speaker <bcp14>MUST</bcp14> re-evaluate the AS_PATH of all affected routes, apply the mitigation policy, and run the BGP decision process <xref target="RFC4271"/> if needed.
         An affected route is any route (Valid, Invalid, or Unknown) whose AS_PATH contains that CAS. 
         </t>
       </section>
@@ -464,8 +460,8 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="Application of Validation Procedures" anchor="impl-verif">
         <t>
-          When ASPA-based AS_PATH validation is deployed, the validation procedures specified in this document MUST be applied to BGP routes belonging to the following {AFI, SAFI} combinations: {AFI 1 (IPv4), SAFI 1} and {AFI 2 (IPv6), SAFI 1} <xref target="IANA-AF"/> <xref target="IANA-SAF"/>.
-          The procedures MUST NOT be applied to other address families by default.
+          When ASPA-based AS_PATH validation is deployed, the validation procedures specified in this document <bcp14>MUST</bcp14> be applied to BGP routes belonging to the following {AFI, SAFI} combinations: {AFI 1 (IPv4), SAFI 1} and {AFI 2 (IPv6), SAFI 1} <xref target="IANA-AF"/> <xref target="IANA-SAF"/>.
+          The procedures <bcp14>MUST NOT</bcp14> be applied to other address families by default.
         </t>
         <t>
           The procedures for ASPA-based AS_PATH validation are intended for implementation on edge routers on the ingress side.
@@ -476,11 +472,11 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="BGP Roles" anchor="role">
         <t>
-          When ASPA-based AS_PATH validation is deployed, it is RECOMMENDED to use the locally configured BGP Role <xref target="RFC9234"/> to select the appropriate validation procedure automatically.
+          When ASPA-based AS_PATH validation is deployed, it is <bcp14>RECOMMENDED</bcp14> to use the locally configured BGP Role <xref target="RFC9234"/> to select the appropriate validation procedure automatically.
         </t>
         <t>
-          If the local BGP Role is Provider, RS, RS-client, or Peer, the upstream procedure specified in <xref target="Upflow"/> MUST be applied.
-          If the local BGP Role is Customer, the downstream procedure specified in <xref target="Downflow"/> MUST be applied.
+          If the local BGP Role is Provider, RS, RS-client, or Peer, the upstream procedure specified in <xref target="Upflow"/> <bcp14>MUST</bcp14> be applied.
+          If the local BGP Role is Customer, the downstream procedure specified in <xref target="Downflow"/> <bcp14>MUST</bcp14> be applied.
         </t>
         <t>
           The BGP Role cross-check specified in <xref target="RFC9234" section="4.2"/> helps detect role mismatches that could lead to the selection of the wrong validation procedure.
@@ -489,11 +485,11 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="Complex Peering Relationships" anchor="complex">
         <t>
-          If multiple eBGP sessions can segregate the Complex peering relationship into eBGP sessions with normal peering relationships, the receiving/validating AS MUST select the algorithm (per <xref target="Upflow"/> or <xref target="Downflow"/>) for each of the normal sessions based on its peering relation type.
+          If multiple eBGP sessions can segregate the Complex peering relationship into eBGP sessions with normal peering relationships, the receiving/validating AS <bcp14>MUST</bcp14> select the algorithm (per <xref target="Upflow"/> or <xref target="Downflow"/>) for each of the normal sessions based on its peering relation type.
         </t>
         <t>
           If a Complex peering relationship cannot be segregated (i.e., when a Complex relationship occurs within a single eBGP session), an operator can achieve an equivalent outcome by applying the appropriate algorithm (<xref target="Upflow"/> or <xref target="Downflow"/>) on a per-prefix basis corresponding to the peering relationship for each prefix.
-          If this option is not feasible, then an operator MAY apply the algorithm for downstream paths (<xref target="Downflow"/>) to avoid false positives.
+          If this option is not feasible, then an operator <bcp14>MAY</bcp14> apply the algorithm for downstream paths (<xref target="Downflow"/>) to avoid false positives.
           However, because the downstream procedure also allows consideration of routes that the neighbor learned from its own providers or lateral peers, a route leak by the neighbor on a prefix for which it acts as a Customer or Peer might not be detected.
         </t>
       </section>
@@ -501,7 +497,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
       <section title="AS Migration" anchor="migration">
         <t>
           During AS migration, an AS is in a transition phase when it may be configured at eBGP neighbor ASes with its globally configured ASN (i.e., migrated ASN) or a legacy ASN <xref target="RFC7705"/>.
-          The AS operator MUST provide out-of-band notification to its customer ASes and advise them to update ASPA records to include both the globally configured ASN and the legacy ASN in their SPAS.
+          The AS operator <bcp14>MUST</bcp14> provide out-of-band notification to its customer ASes and advise them to update ASPA records to include both the globally configured ASN and the legacy ASN in their SPAS.
           The exact means used to notify peers is deployment-specific and thus out of scope for this document.
         </t>
       </section>
