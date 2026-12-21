@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300"
+     font-family="sans-serif" font-size="16" text-anchor="middle" fill="black">
+  <title>Up-ramp and down-ramp of a compressed AS path</title>
+  <desc>The up-ramp on the right runs from the origin AS(1) to AS(K).
+    The down-ramp on the left runs from AS(N) to AS(L) when read from
+    bottom to top. The validating AS(N+1) is a customer of AS(N).</desc>
+  <g fill="none" stroke="black" stroke-width="1.6" stroke-linecap="round">
+    <path d="M259 30 H381" stroke-dasharray="2 6"/>
+    <path d="M200 47 L179 72 M153 103 L132 128
+             M440 47 L461 72 M487 103 L508 128
+             M118 162 V194"/>
+    <path d="M174 78 L158 97 M466 78 L482 97" stroke-width="3" stroke-dasharray="0.5 7.5"/>
+    <rect x="171" y="13" width="88" height="34" rx="6"/>
+    <rect x="381" y="13" width="88" height="34" rx="6"/>
+    <rect x="74" y="128" width="88" height="34" rx="6"/>
+    <rect x="478" y="128" width="88" height="34" rx="6"/>
+    <rect x="66" y="194" width="104" height="34" rx="6"/>
+  </g>
+  <g font-family="monospace" font-size="17">
+    <text x="215" y="36">AS(L)</text>
+    <text x="425" y="36">AS(K)</text>
+    <text x="118" y="151">AS(N)</text>
+    <text x="522" y="151">AS(1)</text>
+    <text x="118" y="217">AS(N+1)</text>
+  </g>
+  <text x="94" y="91">(down-ramp)</text>
+  <text x="538" y="91">(up-ramp)</text>
+  <text x="522" y="186">(Origin AS)</text>
+  <text x="185" y="216" text-anchor="start">Receiving &amp; validating AS (Customer)</text>
+  <g font-style="italic">
+    <text x="320" y="261">Each ramp has consecutive customer-to-provider hops</text>
+    <text x="320" y="282">in the bottom-to-top direction.</text>
+  </g>
+</svg>

@@ -11,7 +11,7 @@
 <?rfc subcompact="no" ?>
 
 <rfc category="std"
-     docName="draft-ietf-sidrops-aspa-verification-34"
+     docName="draft-ietf-sidrops-aspa-verification-35"
      submissionType="IETF"
      consensus="true"
      ipr="trust200902">
@@ -107,7 +107,7 @@
 
     <abstract>
       <t>
-        This document describes procedures that make use of Autonomous System Provider Authorization (ASPA) objects in the Resource Public Key Infrastructure (RPKI) to validate the Border Gateway Protocol (BGP) AS_PATH attribute of advertised routes.
+        This document specifies procedures that make use of Autonomous System Provider Authorization (ASPA) objects in the Resource Public Key Infrastructure (RPKI) to validate the Border Gateway Protocol (BGP) AS_PATH attribute of advertised routes.
         This AS_PATH validation enhances routing security by adding means to detect and mitigate route leaks and AS_PATH manipulations.
       </t>
     </abstract>
@@ -126,7 +126,7 @@
         <xref target="RFC9319"/> includes some recommendations for reducing the attack surface for forged-origin prefix hijacks.
       </t>
       <t>
-        This document describes procedures that make use of Autonomous System Provider Authorization (ASPA) objects <xref target="I-D.ietf-sidrops-aspa-profile"/> in the RPKI to validate properties of the BGP AS_PATH attribute of advertised routes.
+        This document specifies procedures that make use of Autonomous System Provider Authorization (ASPA) objects <xref target="I-D.ietf-sidrops-aspa-profile"/> in the RPKI to validate properties of the BGP AS_PATH attribute of advertised routes.
         ASPA-based AS_PATH validation provides detection and mitigation of route leaks.
         It also provides protection, to some degree, against prefix hijacks with forged-origin or forged-path-segment (see <xref target="security"/>, <xref target="property"/>).
         These new ASPA-based procedures automatically detect such anomalous AS_PATHs in BGP UPDATEs that are advertised between ASes.
@@ -248,7 +248,9 @@
         <t>
           <figure anchor="fig2" align="left" suppress-title="false" pn="figure-1">
             <name slugifiedName="ramp-illustration">Illustration of up-ramp and down-ramp. </name>
-            <artwork align="left" name="" type="" alt="">
+            <artset>
+              <artwork type="svg" src="aspa-ramps.svg"/>
+              <artwork type="ascii-art">
       <![CDATA[
 
                       AS(L) ............. AS(K)
@@ -265,7 +267,8 @@
           Each ramp has consecutive customer-to-provider hops
           in the bottom-to-top direction
       ]]>
-      </artwork>
+              </artwork>
+            </artset>
           </figure>
         </t>
 
@@ -309,7 +312,9 @@
         <t>
           <figure anchor="fig1" align="left" suppress-title="true" pn="figure-2">
             <name slugifiedName="HFC-illustration">Provider authorization function.</name>
-            <artwork align="left" name="" type="" alt="">
+            <artset>
+              <artwork type="svg" src="aspa-authorization.svg"/>
+              <artwork type="ascii-art">
   <![CDATA[
 
                            /
@@ -322,7 +327,8 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
                            | Else, "Not Provider+"
                            \
 ]]>
-            </artwork>
+              </artwork>
+            </artset>
           </figure>
         </t>
         <t>
@@ -766,8 +772,8 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
     <section anchor="Acknowledgments" title="Acknowledgments">
       <t>
-        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron, and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
-        For the implementation and testing of the procedures in the document, the authors wish to thank Claudio Jeker and Theo Buehler <xref target="bgpd"/>; Kyehwan Lee and Oliver Borchert <xref target="BGP-SRx"/>; Katerina Kubecova and Maria Matejka <xref target="BIRD"/>; Tassilo Tanneberger, Carl Seifert, Moritz Schulz, Bryton Herdes, and Matthias Braeuer <xref target="RTRlib"/>; and Csaba Mate <xref target="FreeRTR"/>.
+        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron, Bryton Herdes, Éric Vyncke, and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
+        For the implementation and testing of the procedures in the document, the authors wish to thank Claudio Jeker and Theo Buehler <xref target="bgpd"/>; Kyehwan Lee and Oliver Borchert <xref target="BGP-SRx"/>; Katerina Kubecova and Maria Matejka <xref target="BIRD"/>; Tassilo Tanneberger, Carl Seifert, Moritz Schulz, and Matthias Braeuer <xref target="RTRlib"/>; and Csaba Mate <xref target="FreeRTR"/>.
       </t>
     </section>
 

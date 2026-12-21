@@ -7,7 +7,7 @@ all: drafts
 .PHONY: drafts
 drafts: $(NAME1).txt $(NAME2).txt
 
-$(NAME1).txt: $(NAME1).xml
+$(NAME1).txt: $(NAME1).xml aspa-ramps.svg aspa-authorization.svg
 	xml2rfc $(NAME1).xml --html --text --expand --allow-local-file-access
 
 $(NAME2).txt: $(NAME2).xml
