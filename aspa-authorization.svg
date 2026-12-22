@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 174"
-     font-family="sans-serif" font-size="16" fill="black">
+     font-family="monospace" font-size="13" fill="black">
   <title>Provider authorization function</title>
   <desc>The result is No Attestation if AS x has no U-SPAS entry,
     Provider+ if the entry lists AS y, and Not Provider+ otherwise.</desc>
-  <text x="233" y="92" text-anchor="end" font-family="monospace" font-size="15">authorized(AS x, AS y) =</text>
+  <text x="233" y="92" text-anchor="end">authorized(AS x, AS y) =</text>
   <path d="M268 12 Q255 12 255 27 V72 Q255 87 242 87
            Q255 87 255 102 V147 Q255 162 268 162"
         fill="none" stroke="black" stroke-width="2" stroke-linecap="round"/>
-  <text x="284" y="31"><tspan font-weight="bold">"No Attestation"</tspan> if there is no entry</text>
+  <text x="284" y="31">"No Attestation" if there is no entry</text>
   <text x="284" y="53">in U-SPAS table for CAS = AS x</text>
-  <text x="284" y="86">Else, <tspan font-weight="bold">"Provider+"</tspan> if the U-SPAS entry</text>
+  <text x="284" y="86">Else, "Provider+" if the U-SPAS entry</text>
   <text x="284" y="108">for CAS = AS x includes AS y</text>
-  <text x="284" y="145">Else, <tspan font-weight="bold">"Not Provider+"</tspan></text>
+  <text x="284" y="145">Else, "Not Provider+"</text>
 </svg>
