@@ -128,7 +128,7 @@
       <t>
         This document specifies procedures that make use of Autonomous System Provider Authorization (ASPA) objects <xref target="I-D.ietf-sidrops-aspa-profile"/> in the RPKI to validate properties of the BGP AS_PATH attribute of advertised routes.
         ASPA-based AS_PATH validation provides detection and mitigation of route leaks.
-        It also provides protection, to some degree, against prefix hijacks with forged-origin or forged-path-segment (see <xref target="security"/>, <xref target="property"/>).
+        It also provides protection, to some degree, against prefix hijacks with a forged-origin or a forged-path-segment (see <xref target="security"/>, <xref target="property"/>).
         These new ASPA-based procedures automatically detect such anomalous AS_PATHs in BGP UPDATEs that are advertised between ASes.
       </t>
       <t>
@@ -216,7 +216,7 @@
     <section title="ASPA-based AS_PATH Validation" anchor="validate">
       <t>
         The procedures described in this document are applicable only to four-octet AS number compatible BGP speakers <xref target="RFC6793"/>.
-        If such a BGP speaker receives both AS_PATH and AS4_PATH attributes in an UPDATE, then the procedures are applied on the reconstructed AS_PATH (<xref target="RFC6793" section="4.2.3"/>).
+        If such a BGP speaker receives both AS_PATH and AS4_PATH attributes in an UPDATE, then the procedures are applied to the reconstructed AS_PATH (<xref target="RFC6793" section="4.2.3"/>).
         So, the term AS_PATH is used in this document to refer to the usual AS_PATH <xref target="RFC4271"/> as well as the reconstructed AS_PATH.
       </t>
 
@@ -236,7 +236,11 @@
           </list>
         </t>
         <t>
-          If a BGP speaker applies ASPA procedures to an AS_PATH without first enforcing the above checks, any route that fails either condition (i.e., it contains an AS_SET, or has a mismatched neighbor ASN unless received from an RS) is evaluated as Invalid by the ASPA validation procedures (<xref target="Upflow"/> and <xref target="Downflow"/>).
+          If a BGP speaker applies ASPA procedures to an AS_PATH without first enforcing the above checks, any route that fails either condition (i.e., it (1) contains an AS_SET or (2) has a mismatched neighbor ASN and was not received from an RS) is evaluated as Invalid by the ASPA validation procedures (Sections <xref target="Upflow" format="counter"/> and <xref target="Downflow" format="counter"/>).
+        </t>
+        <t>
+          In such cases, marking these routes as Invalid and retaining them in Adj-RIB-In (<xref target="mitigation"/>) is sufficient for ASPA validation, as treat-as-withdraw applies at ingress rather than later during UPDATE processing. 
+          Nevertheless, enforcing the above checks at ingress is a beneficial optimization that excludes such routes from both the validation set and Adj-RIB-In.
         </t>
       </section>
 
@@ -494,10 +498,32 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
           If multiple eBGP sessions can segregate the Complex peering relationship into eBGP sessions with normal peering relationships, the receiving/validating AS <bcp14>MUST</bcp14> select the algorithm (per <xref target="Upflow"/> or <xref target="Downflow"/>) for each of the normal sessions based on its peering relation type.
         </t>
         <t>
+          If a Complex peering relationship cannot be segregated (i.e., when a Complex relationship occurs within a single eBGP session), the session does not fit any of the BGP Roles defined in <xref target="RFC9234"/>. 
+          Such a Complex session can be identified in an implementation by the absence of a configured BGP role.
+          There are two options for handling such a session in ASPA validation:
+        </t>
+        <t>
+        <list style="numbers">
+        <t>
+          An operator MAY configure policies on a per-prefix basis according to the normal peering relationships defined in <xref target="RFC9234"/> and apply the validation procedures of <xref target="Upflow"/> or <xref target="Downflow"/> accordingly.
+        </t>
+        <t>
+          If a per-prefix configuration is not feasible, the operator SHOULD conservatively apply the Algorithm for Downstream Paths (<xref target="Downflow"/>) to avoid false positives. 
+          However, because the downstream procedure also allows consideration of routes that the neighbor learned from its own providers or lateral peers, a route leak by the neighbor on a prefix for which it acts as a Customer or Peer might not be detected.
+          Even so, applying the Algorithm for Downstream Paths remains a good choice (over skipping validation) because it still detects all route leaks caused by ASes that were added one or more hops prior to the neighbor AS.
+        </t>
+        </list>
+        </t>
+        <t>
+          Note that the special case of a Complex session in which two ASes act as each other's provider for all prefixes is covered by option (2) above; in this case, the Algorithm for Downstream Paths performs with full accuracy.
+        </t>
+<!--
+        <t>
           If a Complex peering relationship cannot be segregated (i.e., when a Complex relationship occurs within a single eBGP session), an operator can achieve an equivalent outcome by applying the appropriate algorithm (<xref target="Upflow"/> or <xref target="Downflow"/>) on a per-prefix basis corresponding to the peering relationship for each prefix.
           If this option is not feasible, then an operator <bcp14>MAY</bcp14> apply the algorithm for downstream paths (<xref target="Downflow"/>) to avoid false positives.
           However, because the downstream procedure also allows consideration of routes that the neighbor learned from its own providers or lateral peers, a route leak by the neighbor on a prefix for which it acts as a Customer or Peer might not be detected.
         </t>
+-->
       </section>
 
       <section title="AS Migration" anchor="migration">
@@ -537,7 +563,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
           ASPA provides limited detection for these attacks.
         </t>
         <t>
-          While such attacks may happen in theory, it does not seem to be a realistic scenario.
+          While such an attack may happen in theory, it does not seem to be a realistic scenario.
           Normally a customer and their transit provider would have a signed agreement, and a policy violation (of the above kind) should have legal consequences or the customer can just drop the relationship with such a provider and remove the corresponding ASPA record.
         </t>
       </section>
@@ -578,7 +604,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
             In 2025, Cisco reported an Early Field Trial implementation of ASPA based on their IOS-XR.
           </li>
           <li>
-            A BGP implementation <xref target="bgpd">OpenBGPD</xref> (version 7.8 and higher), written in C, was provided by Claudio Jeker, Theo Buehler, and Job Snijders.
+            A implementation in <xref target="bgpd">OpenBGPD</xref> (version 7.8 and higher), written in C, was provided by Claudio Jeker, Theo Buehler, and Job Snijders.
           </li>
           <li>
             Implementation of ASPA-based AS_PATH validation in the BIRD Internet Routing Daemon <xref target="BIRD"/> is provided in a side branch (branch mq-aspa) by Katerina Kubecova and Maria Matejka.
@@ -772,8 +798,9 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
     <section anchor="Acknowledgments" title="Acknowledgments">
       <t>
-        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron, Bryton Herdes, Éric Vyncke, and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
-        For the implementation and testing of the procedures in the document, the authors wish to thank Claudio Jeker and Theo Buehler <xref target="bgpd"/>; Kyehwan Lee and Oliver Borchert <xref target="BGP-SRx"/>; Katerina Kubecova and Maria Matejka <xref target="BIRD"/>; Tassilo Tanneberger, Carl Seifert, Moritz Schulz, and Matthias Braeuer <xref target="RTRlib"/>; and Csaba Mate <xref target="FreeRTR"/>.
+        The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron, Bryton Herdes, Jen Linkova, Ketan Talaulikar, Éric Vyncke, and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
+		Thanks are also due to many IESG reviewers whose comments greatly helped improve the clarity, accuracy, and presentation in the document.
+        For the implementation and testing of the procedures in the document, the authors wish to thank Claudio Jeker and Theo Buehler <xref target="bgpd"/>; Kyehwan Lee and Oliver Borchert <xref target="BGP-SRx"/>; Katerina Kubecova and Maria Matejka <xref target="BIRD"/>; Tassilo Tanneberger, Carl Seifert, Moritz Schulz, and Matthias Braeuer <xref target="RTRlib"/>; and Csaba Mate <xref target="FreeRTR"/>. 
       </t>
     </section>
 
@@ -803,7 +830,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
 
       <section title="Peerlock">
         <t>
-          The Peerlock mechanism <xref target="Peerlock"/> <xref target="Flexsealing"/> has a similar objective as the ASPA-based route leak protection mechanism described in this document.
+          The Peerlock mechanism <xref target="Peerlock"/> <xref target="Flexsealing"/> has a similar objective to the ASPA-based route leak protection mechanism described in this document.
           It is commonly deployed by large Internet carriers to protect each other from route leaks.
           Peerlock depends on a laborious manual process in which operators coordinate the distribution of unstructured Provider Authorizations through out-of-band means in a many-to-many fashion.
           On the other hand, ASPA's use of the RPKI allows for automated, scalable, and ubiquitous deployment, making the protection mechanism available to a wider range of network operators.
@@ -825,7 +852,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
       <t>
         <list style="">
           <t>
-            <strong>Property 1 (Route Leak Detection):</strong> Let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation) and no assumption is made about the ASPA deployment status of other ASes.
+            <strong>Property 1 (Route Leak Detection):</strong> Let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation); no assumption is made about the ASPA deployment status of other ASes.
             Consider a route propagated from AS A to a Customer or Peer.
             The route is subsequently leaked by an offending AS in the AS path before being received at AS B from a Customer, Peer, RS, or RS-client.
             The ASPA-based path validation at AS B always detects such a route leak, though it may not be able to identify the AS that caused the leak.
@@ -835,7 +862,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
             In effect, if most major ISPs are compliant, the propagation of route leaks in the Internet will be severely limited.
           </t>
           <t>
-            <strong>Property 2 (Detection of Forged-Origin Prefix Hijack):</strong> Again, let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation) and no assumption is made about the ASPA deployment status of other ASes.
+            <strong>Property 2 (Detection of Forged-Origin Prefix Hijack):</strong> Again, let AS A and AS B be any two ASes in the Internet doing ASPA (registration and path validation); no assumption is made about the ASPA deployment status of other ASes.
             Consider a route received at AS B from a Customer, Peer, RS, or RS-client that is a forged-origin prefix hijack involving AS A as the forged-origin.
             Assume that the offending AS X is not included in the ASPA of AS A.
             The ASPA-based path validation at AS B always detects such a forged-origin prefix hijack.
@@ -852,7 +879,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
              The ASPA-based path validation at AS B always detects such a forged-path-segment prefix hijack.
              For a chance to be successful (remain undetected by AS B), the hijacker may resort to a forged-path-segment with three ASes including a provider AS of AS P (or AS Q).
              But even that can be foiled (detected) if the providers of AS P and AS Q also register ASPA.
-             The forged-path-segment hijack in consideration is entirely prevented (for any forged-path-segment length) if all ASes in the contiguous customer-to-provider (C2P) hops from AS A up to and including the topmost tier AS have ASPA registrations.
+             The forged-path-segment hijack under consideration is entirely prevented (for any forged-path-segment length) if all ASes in the contiguous customer-to-provider (C2P) hops from AS A up to and including the topmost tier AS have ASPA registrations.
           </t>
         </list>
       </t>
