@@ -376,7 +376,7 @@
 
       <section title="RPKI Repository Name Schemes registry" toc="exclude">
         <t>
-          IANA is requested to make permanent in the "RPKI Repository Names Scheme" registry under the "Resource Public Key Infrastructure (RPKI)" registry group as follows:
+          IANA is requested to make permanent in the "RPKI Repository Name Schemes" registry under the "Resource Public Key Infrastructure (RPKI)" registry group as follows:
         </t>
         <table>
           <thead>
