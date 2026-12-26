@@ -169,12 +169,15 @@
           <t hangText="SPAS:">
             Set of Provider ASes (see <xref target="I-D.ietf-sidrops-aspa-profile" section="3"/>).
           </t>
+          <t hangText="U-SPAS:">
+            Union SPAS (see <xref target="pair-validation"/>).
+          </t>
         </list>
       </t>
       <t>
         For path validation purposes in this document, the peering relationships an AS can have in relation to a neighbor AS are Customer, Provider, Peer, Route Server (RS), RS-client, and Complex.
         These peering relationships are defined in <xref target="RFC9234"/>.
-        All peering relationships are defined locally.
+        All peering relationships are locally configured.
       </t>
     </section>
 
@@ -239,12 +242,16 @@
           If a BGP speaker applies ASPA procedures to an AS_PATH without first enforcing the above checks, any route that fails either condition (i.e., it (1) contains an AS_SET or (2) has a mismatched neighbor ASN and was not received from an RS) is evaluated as Invalid by the ASPA validation procedures (Sections <xref target="Upflow" format="counter"/> and <xref target="Downflow" format="counter"/>).
         </t>
         <t>
-          In such cases, marking these routes as Invalid and retaining them in Adj-RIB-In (<xref target="mitigation"/>) is sufficient for ASPA validation, as treat-as-withdraw applies at ingress rather than later during UPDATE processing. 
-          Nevertheless, enforcing the above checks at ingress is a beneficial optimization that excludes such routes from both the validation set and Adj-RIB-In.
+          Ideally, the checks should be performed before the ASPA procedures for an optimal implementation. This would be an optimization from a route processing workload and Adj-RIB-In memory point of view. However, when the checks are performed later during ASPA procedures, treat-as-withdraw is not an option if a check fails.
         </t>
       </section>
 
-      <section title="Principles of ASPA Validation" anchor="principles">
+      <section title="Basic Principles for Identifying a Route Leak" anchor="principles">
+        <t>
+        This section explains how to identify a route leak given full knowledge of AS relationships between successive ASes in an AS_PATH.
+        In this description, a relationship is either customer-to-provider (equivalently, provider-to-customer in the reverse) or lateral peer.
+        Consideration of ASPAs is not relevant here.
+        </t>
         <t>
           Let the sequence COMPRESSED_AS_PATH {AS(N), AS(N-1),..., AS(2), AS(1)} represent the AS_PATH after removing consecutive duplicate ASNs, where AS(1) is the origin AS, and AS(N) is the most recently added neighbor AS of the receiving/validating AS.
           AS(N+1) represents the local (receiving/validating) AS; it does not explicitly appear in the description of the AS_PATH validation procedures.
@@ -288,9 +295,9 @@
         </t>
 
         <t>
-          The AS_PATH is invalid if the apexes of the up-ramp and down-ramp (AS(K) and AS(L), respectively) of the COMPRESSED_AS_PATH are apart by more than one hop; else, it is valid.
+          The AS_PATH is invalid (route leak) if the apexes of the up-ramp and down-ramp (AS(K) and AS(L), respectively) of the COMPRESSED_AS_PATH are apart by more than one hop; else, it is valid (no route leak, i.e., valley-free).
           In other words, if the combined length of the up-ramp and down-ramp of the COMPRESSED_AS_PATH is equal to or greater than N, the AS_PATH is valid (route leak free).
-          If the combined length is less than N, the route was leaked or the AS_PATH was malformed (i.e., the AS_PATH is invalid).
+          If the combined length is less than N, the route was leaked (i.e., the AS_PATH is invalid).
         </t>
       </section>
 
@@ -343,7 +350,18 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
         </t>
       </section>
 
-      <section title="Bounds on Up-Ramp and Down-Ramp Lengths" anchor="estimations">
+      <section title="Principles of ASPA-based AS_PATH Validation" anchor="estimations">
+        <t>
+        The definition of a route leak was provided in <xref target="principles"/>. 
+        In this section, the basics of the methodology are described for using ASPA objects to determine if a given COMPRESSED_AS_PATH is Invalid (route leak or malformed AS_PATH), or Valid (valley-free), or Unknown (insufficient ASPA data to rule out a route leak).
+        For an attack in which an incorrect AS (not allowed by a corresponding ASPA object) was inserted in the AS_PATH, the method returns Invalid (assuming sufficient ASPA data are available); the method does not differentiate between such a malformed AS_PATH and a route leak.    
+        </t>
+        <t>
+        The method utilizes available ASPA objects to compute four parameters related to a COMPRESSED_AS_PATH, namely, max_up_ramp, min_up_ramp, max_down_ramp, and min_down_ramp.
+        This computation is performed as described in the following steps:        
+        </t>
+        <t>
+        <list style="numbers">
         <t>
           Determine the maximum up-ramp length as I, where I is the minimum index for which authorized(AS(I), AS(I+1)) returns "Not Provider+".
           If there is no such I, the maximum up-ramp length is set equal to the COMPRESSED_AS_PATH length N.
@@ -360,16 +378,25 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
           The minimum down-ramp length can be determined as N - J + 1 where J is the maximum index for which authorized(AS(J), AS(J-1)) returns "No Attestation" or "Not Provider+". If there is no such J, the minimum down-ramp length is set equal to the COMPRESSED_AS_PATH length N.
           This parameter is abbreviated as min_down_ramp.
         </t>
-
+        </list>
+        </t>
         <t>
-          If the sum of max_up_ramp and max_down_ramp is less than N, the AS_PATH is Invalid.
-          Else, if the sum of min_up_ramp and min_down_ramp is less than N, enough information is not available to perform full AS_PATH validation, and the outcome is set to Unknown.
+          In general, if the sum of max_up_ramp and max_down_ramp is less than N, the AS_PATH is Invalid based on ASPA objects.
+          Else, if the sum of min_up_ramp and min_down_ramp is less than N, enough information is not available (due to partial deployment of ASPAs) to perform full validation for the specific AS_PATH, and the outcome is set to Unknown.
           Else, the AS_PATH is Valid.
         </t>
+<!--
+        <t>
+          If the sum of max_up_ramp and max_down_ramp is less than N, the AS_PATH is Invalid (the route was leaked or the AS_PATH was malformed).
+          Else, if the sum of min_up_ramp and min_down_ramp is less than N, enough information is not available to perform full AS_PATH validation, and the outcome is set to Unknown.
+          Else, the AS_PATH is Valid (valley-free route).
+        </t>
+-->
 
         <t>
-          Below are formal procedures for path validation depending on the peering relationship between the receiving AS and its neighbor.
-          These procedures use the COMPRESSED_AS_PATH and the above-defined parameters max_up_ramp, min_up_ramp, max_down_ramp, and min_down_ramp.
+          More detailed ASPA-based AS_PATH validation procedures (or algorithms) are session-type dependent, and are described below in Sections <xref target="Upflow" format="counter"/> and <xref target="Downflow" format="counter"/>.
+          They require the peering relationship with the neighbor AS to be known (Sections <xref target="role" format="counter"/> and <xref target="complex" format="counter"/>) for each eBGP session on which they are applied.
+          These procedures use the COMPRESSED_AS_PATH and the parameters max_up_ramp, min_up_ramp, max_down_ramp, and min_down_ramp.
         </t>
       </section>
 
@@ -498,9 +525,9 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
           If multiple eBGP sessions can segregate the Complex peering relationship into eBGP sessions with normal peering relationships, the receiving/validating AS <bcp14>MUST</bcp14> select the algorithm (per <xref target="Upflow"/> or <xref target="Downflow"/>) for each of the normal sessions based on its peering relation type.
         </t>
         <t>
-          If a Complex peering relationship cannot be segregated (i.e., when a Complex relationship occurs within a single eBGP session), the session does not fit any of the BGP Roles defined in <xref target="RFC9234"/>. 
-          Such a Complex session can be identified in an implementation by the absence of a configured BGP role.
-          There are two options for handling such a session in ASPA validation:
+          If a Complex peering relationship cannot be segregated (i.e., when a Complex relationship occurs within a single eBGP session), the session itself cannot have a BGP Role <xref target="RFC9234"/> configured.
+          However, a policy configuration associated with such a Complex session is used to determine the applicable ASPA validation procedure.
+          The handling of such a session in ASPA validation is described below.
         </t>
         <t>
         <list style="numbers">
@@ -515,7 +542,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
         </list>
         </t>
         <t>
-          Note that the special case of a Complex session in which two ASes act as each other's provider for all prefixes is covered by option (2) above; in this case, the Algorithm for Downstream Paths performs with full accuracy.
+          Note that the special case of a Complex session in which two ASes act as each other's provider for all prefixes is inherently covered by (2) above; in this case, the Algorithm for Downstream Paths performs with full accuracy.
         </t>
 <!--
         <t>
@@ -604,7 +631,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
             In 2025, Cisco reported an Early Field Trial implementation of ASPA based on their IOS-XR.
           </li>
           <li>
-            A implementation in <xref target="bgpd">OpenBGPD</xref> (version 7.8 and higher), written in C, was provided by Claudio Jeker, Theo Buehler, and Job Snijders.
+            An implementation in <xref target="bgpd">OpenBGPD</xref> (version 7.8 and higher), written in C, was provided by Claudio Jeker, Theo Buehler, and Job Snijders.
           </li>
           <li>
             Implementation of ASPA-based AS_PATH validation in the BIRD Internet Routing Daemon <xref target="BIRD"/> is provided in a side branch (branch mq-aspa) by Katerina Kubecova and Maria Matejka.
@@ -799,7 +826,7 @@ authorized(AS x, AS y) =   / Else, "Provider+" if the U-SPAS entry
     <section anchor="Acknowledgments" title="Acknowledgments">
       <t>
         The authors wish to thank Maria Matejka, Claudio Jeker, Jakob Heitz, Serge Krier, Amir Herzberg, Igor Lubashev, Ben Maddison, Russ Housley, Luigi Iannone, Mohamed Boucadair, Jeff Haas, Nan Geng, Mingqing Huang, Jia Zhang, Lancheng Qin, Nick Hilliard, Shunwan Zhuang, Yangyang Wang, Martin Hoffmann, Jay Borkenhagen, Amreesh Phokeer, Aftab Siddiqui, Dai Zhibin, Doug Montgomery, Padma Krishnaswamy, Rich Compton, Andrei Robachevsky, Rudiger Volk, Iljitsch van Beijnum, Tassilo Tanneberger, Matthias Waehlisch, Moritz Schulz, Carl Seifert, Loganaden Velvindron, Bryton Herdes, Jen Linkova, Ketan Talaulikar, Éric Vyncke, and Yingzhen Qu for comments, suggestions, and discussion on the path validation procedures or the text in the document.
-		Thanks are also due to many IESG reviewers whose comments greatly helped improve the clarity, accuracy, and presentation in the document.
+        Thanks are also due to many IESG reviewers whose comments greatly helped improve the clarity, accuracy, and presentation in the document.
         For the implementation and testing of the procedures in the document, the authors wish to thank Claudio Jeker and Theo Buehler <xref target="bgpd"/>; Kyehwan Lee and Oliver Borchert <xref target="BGP-SRx"/>; Katerina Kubecova and Maria Matejka <xref target="BIRD"/>; Tassilo Tanneberger, Carl Seifert, Moritz Schulz, and Matthias Braeuer <xref target="RTRlib"/>; and Csaba Mate <xref target="FreeRTR"/>. 
       </t>
     </section>
